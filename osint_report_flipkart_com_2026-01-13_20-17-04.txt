@@ -1,0 +1,632 @@
+
+======================================================================
+                    OSINT RECONNAISSANCE REPORT
+======================================================================
+
+Target Domain  : flipkart.com
+Report Generated: 2026-01-13 20:17:04
+Tool           : OSINT Reconnaissance Tool v1.0
+
+======================================================================
+                    COLLECTED OSINT SUMMARY
+======================================================================
+
+This report contains comprehensive intelligence gathered from multiple
+public sources including WHOIS databases, DNS records, certificate
+transparency logs, and website analysis.
+
+======================================================================
+1. DOMAIN OWNERSHIP DETAILS (WHOIS)
+======================================================================
+
+Domain Name    : FLIPKART.COM
+Registrar      : GoDaddy.com, LLC
+Organization   : Domains By Proxy, LLC
+Country        : US
+
+Creation Date  : 2007-06-03
+Expiry Date    : 2026-06-03
+Updated Date   : 2026-01-13
+
+Name Servers:
+  • SDNS14.ULTRADNS.BIZ
+  • SDNS14.ULTRADNS.COM
+  • SDNS14.ULTRADNS.NET
+  • SDNS14.ULTRADNS.ORG
+
+Status: client delete prohibited, client renew prohibited, client transfer prohibited
+
+======================================================================
+2. IP ADDRESS & DNS RECORDS
+======================================================================
+
+IPv4 Addresses:
+  • 163.53.76.86
+
+MX Records (Mail Servers):
+  • flipkart.com	mail exchanger = 1 eu-smtp-inbound-2.mimecast.com.
+  • flipkart.com	mail exchanger = 1 eu-smtp-inbound-1.mimecast.com.
+
+NS Records (Name Servers):
+  • sdns14.ultradns.org.
+  • sdns14.ultradns.net.
+  • sdns14.ultradns.com.
+  • sdns14.ultradns.biz.
+
+TXT Records:
+  • flipkart.com	text = "_globalsign-domain-verification=bUrRWaWTSLb6is-7YeKsgJGyITdBpbKwDuJFqHFmkw"
+  • flipkart.com	text = "google-site-verification=a8AROMiT-DLHJdMYpl-bq-etV0NlpC5xDcKtHJDTVZ0"
+  • flipkart.com	text = "onetrust-domain-verification=d61d9ce9635c4528b2a69148684e9a59"
+  • flipkart.com	text = "successfactors-site-verification=NjQzNDNlYjQ4NmUzZGE3ODMyMWIwZTNjNmEwZDIxMmNkNWQ5MWU3MmY5ZjgxZjYzZTdjZjFkYjBiZDM3ZGJlNw=="
+  • flipkart.com	text = "v=spf1 include:eu._netblocks.mimecast.com include:zoho.flipkart.com include:_spf.google.com include:spf.protection.outlook.com include:spf.flipkart.com ip4:64.56.194.128/25 ip4:74.117.200.0/21 ip4:129.91.5.0/24 ip4:129.152.0.0/17 ip4:141.145.85.0/24 ip4:1" "60.34.0.0/16 ip4:199.167.173.0/24 ip4:205.223.80.0/20 ip4:208.72.88.0/21 ip4:216.136.162.64/26 ip4:216.136.168.32/28 ip4:216.136.168.64/27 ip4:216.136.229.0/24 ip4:103.4.255.64/26 ip4:103.4.254.64/26 ip4:103.4.253.64/26 ip6:2405:ba00:8800::/48 ip6:2405:ba" "00:8808::/48 ip6:2606:b400::/32 ip6:2801:1:8800::/48 ip6:2a02:6900:8804::/48 ip6:2a02:6900:8810::/48 ip6:2a02:6900:8814::/48 include:spf.mandrillapp.com ~all"
+  • flipkart.com	text = "atlassian-domain-verification=M7Fgf2m5Y3dL0wOH8QOisxTtYdGUlvoasctO8lKb1ordbAWmImK9ajJHkd6UPfrJ"
+  • flipkart.com	text = "_globalsign-domain-verification=1FkfdKwj6jnt7AK_UFbfIWv7kNCWaKRjFapuSUBHG8"
+  • flipkart.com	text = "_globalsign-domain-verification=Q80-agUf5T56LOyzndW3IUoJJU0dflC2v2q6duAIE1"
+  • flipkart.com	text = "A2326006D53F012A497F"
+  • flipkart.com	text = "atlassian-domain-verification=WkV5HfBjxPmZapAUMERVsn8GyO5K6OMM5mDdGavD2buSbleKNwEvKz0Sa4kMxGn2"
+  • flipkart.com	text = "google-site-verification=NEGJXq-YmreYBDEfw30NVnz5UAXk7nseky1T68T79fg"
+  • flipkart.com	text = "google-site-verification=qe6w5aA7Jj6U8WPwr3p0bHFEIyn9xL5kBAb5iiaBUQA"
+  • flipkart.com	text = "google-site-verification=Y3dKKFu_H3cJ3l66OBt0QIUL3\010Z6cXR0UxhulSdc28lY"
+  • flipkart.com	text = "MS=ms31449763"
+  • flipkart.com	text = "n6266vWOmyPnlLRqgMEHQIWIafNmnJWQmWLR8MZZY6k="
+  • flipkart.com	text = "successfactors-site-verification=YTZlOTg4YzIwOWVlMWRmMGQ5ZGM0ODIzNDFhNjFlNDdlYzI0YWY3ZTM5MzFjNDZjMTkwNTJkMTYxYWU3NjQ4ZA=="
+  • flipkart.com	text = "tCrETfqtUKM7U/5AnUIFcFGnFbqfGExd8urSmdvq0cQ="
+  • flipkart.com	text = "adobe-idp-site-verification=a0fc98e1-5115-402f-8be0-49c4deadfd56"
+  • flipkart.com	text = "MS=ms94028583"
+  • flipkart.com	text = "_globalsign-domain-verification=l39_gF3zeh3avmm9ydAcg3ZXMojZJPlTAkkbG10oRj"
+  • flipkart.com	text = "H+GwmqnZHHJAKGepR+w0KFTUEH7YLcksjFI7avxc834="
+  • flipkart.com	text = "MS=ms55469658"
+  • flipkart.com	text = "clojars flipkartoss"
+  • flipkart.com	text = "_spf-emea.onbmc.com"
+  • flipkart.com	text = "_globalsign-domain-verification=7UKZuWgB6vmpQnMirigM_Twxa1kE6tHsSwoTHqtv-K"
+
+Hosting Information:
+  ISP          : Flipkart Internet Pvt Ltd
+  Organization : Flipkart Internet Pvt Ltd
+  AS Number    : AS9752 Flipkart Internet Pvt Ltd
+  Location     : Bengaluru, India
+
+======================================================================
+3. EMAILS & SUBDOMAINS (theHarvester-style)
+======================================================================
+
+Emails Discovered (3):
+  • app-feedback@flipkart.com
+  • complaint.officer@flipkart.com
+  • cs@flipkart.com
+
+Subdomains Discovered (450):
+  • 1.chat.flipkart.com (163.53.77.32)
+  • 1.cloud.flipkart.com
+  • 1.fdp.api.flipkart.com (103.243.32.9)
+  • 1.finapi.flipkart.com (103.243.32.82)
+  • 1.fpay.flipkart.com (103.243.33.36)
+  • 1.payments.flipkart.com (103.243.32.15)
+  • 1.preprod.finapi.flipkart.com
+  • 1.rome.api.flipkart.com (103.243.33.5)
+  • 1.sonic.fdp.api.flipkart.com (34.36.209.50)
+  • 1.uiscoop.flipkart.com (103.243.32.90)
+  • 1.upi-gateway-pg.flipkart.com (103.243.33.29)
+  • 1.upi-gateway-prod.flipkart.com (103.243.33.35)
+  • 1.upi-pg.flipkart.com (103.243.33.24)
+  • 1.upi-preprod.flipkart.com
+  • 1.upi.rome.api.flipkart.com (103.243.33.38)
+  • 2.api.flipkart.com
+  • 2.chat.flipkart.com (103.243.32.71)
+  • 2.fdp.api.flipkart.com (163.53.76.115)
+  • 2.finapi.flipkart.com (163.53.76.100)
+  • 2.fpay.flipkart.com (163.53.77.11)
+  • 2.payments.flipkart.com (163.53.76.4)
+  • 2.preprod.finapi.flipkart.com
+  • 2.rome.api.flipkart.com (163.53.76.64)
+  • 2.sonic.fdp.api.flipkart.com (34.36.209.50)
+  • 2.uiscoop.flipkart.com (163.53.76.86)
+  • 2.upi-gateway-prod.flipkart.com (163.53.76.42)
+  • 2.upi-pg.flipkart.com (103.243.33.24)
+  • 2.upi.rome.api.flipkart.com (163.53.77.12)
+  • 3.preprod.finapi.flipkart.com
+  • 306fc.store.flipkart.com
+  • 4.preprod.finapi.flipkart.com
+  • ac.flipkart.com (103.243.33.19)
+  • accounting.prod.gateway.flipkart.com
+  • accounting.uat.gateway.flipkart.com
+  • accounts.flipkart.com (103.243.32.90)
+  • acxw-erm-prd.fkipl.flipkart.com
+  • adfs.flipkart.com (115.114.191.195)
+  • adp.flipkart.com (103.243.32.24)
+  • ads.cloud.flipkart.com (163.53.76.13)
+  • ads.flipkart.com (52.172.39.71)
+  • advertising.flipkart.com (103.243.32.111)
+  • affiliate.flipkart.com (103.243.32.94)
+  • airtel.store.flipkart.com (103.243.32.90)
+  • api.flipkart.com
+  • api.perai.flipkart.com (34.14.211.44)
+  • api.translation.cloud.flipkart.com (163.53.76.33)
+  • api1.flipkart.com
+  • apps.flipkart.com
+  • auth.flipkart.com (103.243.32.90)
+  • auth.perai.flipkart.com (34.14.211.44)
+  • autodiscover.flipkart.com
+  • axis.store.flipkart.com (163.53.76.86)
+  • beta-homeservice.flipkart.com (163.53.76.168)
+  • beta-maps.flipkart.com
+  • beta-seller.flipkart.com (163.53.76.21)
+  • bhaskar.store.flipkart.com (163.53.76.86)
+  • brandhub.flipkart.com (163.53.77.17)
+  • brandmanager.flipkart.com
+  • brands.flipkart.com (52.172.4.94)
+  • call-bridge-dmz.flipkart.com
+  • chat.flipkart.com (103.243.32.71)
+  • chat.pg.flipkart.com
+  • checkout.cloud.flipkart.com (163.53.76.119)
+  • cloud.flipkart.com (34.100.132.15)
+  • cms.flipkart.com
+  • console.cloud.flipkart.com (163.53.76.95)
+  • console.nm.flipkart.com (10.65.30.232)
+  • corp.flipkart.com
+  • cri-trino.flipkart.com
+  • csp.flipkart.com
+  • ctl.weread.flipkart.com
+  • ctrls-ldap-slave.nm.flipkart.com
+  • ctrlw-rpaocapp.fkipl.flipkart.com
+  • delivery.flipkart.com (34.117.197.73)
+  • delivery.ncb.flipkart.com (34.117.197.73)
+  • delivery.ncp.flipkart.com (34.117.197.73)
+  • delivery.nct.flipkart.com (34.117.197.73)
+  • delivery.seller.flipkart.com (34.117.197.73)
+  • desktop.phantom.flipkart.com (10.24.43.152)
+  • digital.flipkart.com
+  • dl.flipkart.com (103.243.32.90)
+  • dpia.perai.flipkart.com (34.14.211.44)
+  • drive.flipkart.com
+  • dummy.flipkart.com
+  • ebook.digital.flipkart.com
+  • edigateway-prod.api.flipkart.com (163.53.77.16)
+  • edigateway-uat.api.flipkart.com (163.53.77.8)
+  • ekl-argo.flipkart.com
+  • ekl-fm-during.flipkart.com (163.53.76.18)
+  • ekl-fm-ui.nm.flipkart.com
+  • ekl-port-app.flipkart.com (163.53.76.81)
+  • email.flipkart.com (54.250.209.117)
+  • enrich.flipkart.com (103.243.32.45)
+  • enterprise.flipkart.com (103.243.32.64)
+  • fact-extractor-preprod.flipkart.com
+  • fact-extractor.flipkart.com
+  • fddkim.flipkart.com
+  • finapi.flipkart.com
+  • firedrops.flipkart.com (103.243.32.61)
+  • flap-pa.ads.flipkart.com
+  • flap-tk.ads.flipkart.com
+  • flipkart.com
+  • flit.flipkart.com
+  • fm.cloud.flipkart.com (163.53.76.132)
+  • fpay.flipkart.com
+  • ftcollections.flipkart.com (163.53.78.144)
+  • fwdkim1.flipkart.com
+  • gibraltar-preprod.flipkart.com
+  • gibraltar.flipkart.com
+  • happyattach.flipkart.com (103.243.33.62)
+  • healthplus.flipkart.com (34.149.144.19)
+  • homeservice.flipkart.com (103.243.33.2)
+  • hubsystem.flipkart.com (163.53.76.48)
+  • hyperwallet.stage.flipkart.com
+  • i.stage.flipkart.com
+  • ibot.ch.flipkart.com
+  • ibot.hyd.flipkart.com (163.53.77.1)
+  • icap.flipkart.com (163.53.76.166)
+  • icapws.flipkart.com (163.53.76.169)
+  • img2.flipkart.com (180.179.68.40)
+  • in.flipkart.com
+  • induna.ch.flipkart.com (163.53.79.55)
+  • induna.hyd.flipkart.com (163.53.77.0)
+  • indusind.store.flipkart.com (103.243.32.90)
+  • infosecawareness.flipkart.com
+  • insights-preprod.flipkart.com
+  • insurance-preprod.flipkart.com (10.24.32.35)
+  • insurance.flipkart.com (163.53.76.86)
+  • itzcash.store.flipkart.com (163.53.76.86)
+  • jeeves.flipkart.com (103.243.33.16)
+  • l.flipkart.com (103.243.32.29)
+  • listings.flipkart.com (163.53.76.58)
+  • location.flipkart.com (163.53.76.29)
+  • lyncdiscover.flipkart.com
+  • m.flipkart.com (103.243.32.90)
+  • mail.flipkart.com
+  • maps.flipkart.com (163.53.76.32)
+  • media.flipkart.com
+  • misc1-vm1.store.flipkart.com
+  • msite-stage1.flipkart.com (10.83.37.15)
+  • msite-stage10.flipkart.com (10.83.37.15)
+  • msite-stage2.flipkart.com (10.83.37.15)
+  • msite-stage3.flipkart.com (10.83.37.15)
+  • msite-stage4.flipkart.com (204.74.99.100)
+  • msite-stage5.flipkart.com (10.83.37.15)
+  • msite-stage6.flipkart.com (10.83.37.15)
+  • msite-stage7.flipkart.com (10.83.37.15)
+  • msite-stage8.flipkart.com (10.83.37.15)
+  • msite-stage9.flipkart.com (10.83.37.15)
+  • msite.phantom.flipkart.com (10.24.32.111)
+  • mx.flipkart.com
+  • mx1.mail.flipkart.com
+  • mx2.mail.flipkart.com
+  • ncb.flipkart.com
+  • ncmail121.ncb.flipkart.com (175.158.64.121)
+  • ncmail126.ncb.flipkart.com (175.158.64.126)
+  • ncmail127.ncb.flipkart.com (175.158.64.127)
+  • ncmail128.ncb.flipkart.com (175.158.64.128)
+  • ncmail129.ncb.flipkart.com (175.158.64.129)
+  • ncmail72.ncb.flipkart.com (103.52.180.72)
+  • ncmail73.ncb.flipkart.com (103.52.180.73)
+  • ncmail74.ncb.flipkart.com (103.52.180.74)
+  • ncmail86.ncb.flipkart.com (103.52.180.86)
+  • ncp.flipkart.com
+  • nct.flipkart.com
+  • nearby.flipkart.com (163.53.76.92)
+  • neo.flipkart.com (103.243.32.24)
+  • next.flipkart.com
+  • nm-ldap-slave.nm.flipkart.com
+  • nmplay-ekl-port-app.flipkart.com (103.243.35.193)
+  • o1.email.flipkart.com (74.63.231.99)
+  • o10.email.flipkart.com (167.89.40.241)
+  • o11.email.flipkart.com (167.89.45.71)
+  • o12.email.flipkart.com (167.89.46.225)
+  • o13.email.flipkart.com (167.89.8.63)
+  • o14.email.flipkart.com
+  • o15.email.flipkart.com (167.89.37.17)
+  • o16.email.flipkart.com
+  • o17.email.flipkart.com (167.89.37.172)
+  • o18.email.flipkart.com (167.89.44.8)
+  • o19.email.flipkart.com (167.89.44.82)
+  • o2.email.flipkart.com (192.254.114.14)
+  • o20.email.flipkart.com (167.89.46.207)
+  • o21.email.flipkart.com (167.89.46.70)
+  • o22.email.flipkart.com (167.89.46.95)
+  • o23.email.flipkart.com (167.89.36.121)
+  • o24.email.flipkart.com (167.89.24.37)
+  • o25.email.flipkart.com (167.89.60.8)
+  • o3.email.flipkart.com (192.254.117.248)
+  • o37.ptr9297.sgp.flipkart.com (167.89.65.19)
+  • o38.ptr4558.sgp.flipkart.com (167.89.65.195)
+  • o39.ptr2597.sgp.flipkart.com (167.89.65.198)
+  • o4.email.flipkart.com
+  • o40.ptr2142.sgp.flipkart.com (167.89.65.226)
+  • o41.ptr6943.sgp.flipkart.com (167.89.65.227)
+  • o42.ptr6005.sgp.flipkart.com (167.89.65.234)
+  • o43.ptr9872.sgp.flipkart.com (167.89.65.240)
+  • o5.email.flipkart.com (167.89.11.220)
+  • o6.email.flipkart.com (167.89.23.43)
+  • o7.email.flipkart.com (167.89.23.80)
+  • o8.email.flipkart.com (167.89.34.182)
+  • o9.email.flipkart.com (167.89.40.240)
+  • offers.store.flipkart.com (163.53.76.86)
+  • old-console.nm.flipkart.com (10.65.21.61)
+  • ondc-preprod.api.flipkart.com (163.53.77.0)
+  • ondc.api.flipkart.com (163.53.76.196)
+  • origin-static-music.digital.flipkart.com
+  • origin-stream-music.digital.flipkart.com
+  • outlook.flipkart.com
+  • pandora.flipkart.com (103.243.32.65)
+  • pandora.preprod.flipkart.com (163.53.76.185)
+  • partner.flipkart.com (163.53.76.76)
+  • partners.digital.flipkart.com (103.4.253.45)
+  • partners.flipkart.com (163.53.76.76)
+  • pay.flipkart.com (23.44.203.56)
+  • payments.flipkart.com (103.243.32.15)
+  • pepi51.in.nct.flipkart.com (175.158.68.51)
+  • pepi52.in.nct.flipkart.com (175.158.68.52)
+  • pepi53.in.nct.flipkart.com (175.158.68.53)
+  • pepi54.in.nct.flipkart.com (175.158.68.54)
+  • pepi55.in.nct.flipkart.com (175.158.68.55)
+  • pepi56.in.nct.flipkart.com (175.158.68.56)
+  • pepi57.in.nct.flipkart.com (175.158.68.57)
+  • pepi58.in.nct.flipkart.com (175.158.68.58)
+  • pepi59.in.ncp.flipkart.com (175.158.68.59)
+  • pepi60.in.ncp.flipkart.com (175.158.68.60)
+  • pepi61.in.ncp.flipkart.com (175.158.68.61)
+  • pepi62.in.ncp.flipkart.com (175.158.68.62)
+  • pepi63.in.ncp.flipkart.com (175.158.68.63)
+  • pepi64.in.ncp.flipkart.com (175.158.68.64)
+  • pepi65.in.ncp.flipkart.com (175.158.68.65)
+  • pepi66.in.ncp.flipkart.com (175.158.68.66)
+  • pepi67.in.ncb.flipkart.com (175.158.68.67)
+  • pepi68.in.ncb.flipkart.com (175.158.68.68)
+  • pepi69.in.ncb.flipkart.com (175.158.68.69)
+  • pepi70.in.ncb.flipkart.com (175.158.68.70)
+  • pepi71.in.ncb.flipkart.com (175.158.68.71)
+  • pepi72.in.ncb.flipkart.com (175.158.68.72)
+  • pepi73.in.ncb.flipkart.com (175.158.68.73)
+  • pepi74.in.ncb.flipkart.com (175.158.68.74)
+  • pepimail130.nct.flipkart.com (175.158.64.130)
+  • pepimail131.nct.flipkart.com (175.158.64.131)
+  • pepimail132.nct.flipkart.com (175.158.64.132)
+  • pepimail133.nct.flipkart.com (175.158.64.133)
+  • pepimail134.nct.flipkart.com (175.158.64.134)
+  • pepimail135.ncp.flipkart.com (175.158.64.135)
+  • pepimail137.ncp.flipkart.com (175.158.64.137)
+  • pepimail138.ncp.flipkart.com (175.158.64.138)
+  • pepimail139.ncp.flipkart.com (175.158.64.139)
+  • pepimail145.nct.flipkart.com (103.52.180.145)
+  • pepimail146.nct.flipkart.com (103.52.180.146)
+  • pepimail147.nct.flipkart.com (103.52.180.147)
+  • pepimail148.nct.flipkart.com (103.52.180.148)
+  • pepimail149.nct.flipkart.com (103.52.180.149)
+  • pepimail150.ncp.flipkart.com (103.52.180.150)
+  • pepimail61.ncp.flipkart.com (103.52.180.61)
+  • pepimail62.ncp.flipkart.com (103.52.180.62)
+  • pepimail70.ncp.flipkart.com (103.52.180.70)
+  • pepimail71.ncp.flipkart.com (103.52.180.71)
+  • platrk.flipkart.com
+  • preprod-adp.flipkart.com (10.83.37.180)
+  • preprod.finapi.flipkart.com
+  • preprod.flipkart.com (10.24.32.35)
+  • preprod.location.flipkart.com (10.24.24.229)
+  • pricing.cloud.flipkart.com (20.219.86.48)
+  • pricing2.cloud.flipkart.com (34.160.216.114)
+  • privagalaxy.perai.flipkart.com (34.14.211.44)
+  • refer.flipkart.com
+  • retailerhub.flipkart.com (163.53.77.56)
+  • rome.api.flipkart.com
+  • rv-next1.flipkart.com (10.83.37.15)
+  • rv-next2.flipkart.com (10.83.37.15)
+  • securechat.flipkart.com (163.53.76.167)
+  • seller.flipkart.com (163.53.76.21)
+  • sellers.flipkart.com
+  • sendgrid.flipkart.com
+  • sentry.flipkart.com (103.243.33.3)
+  • services.flipkart.com
+  • sip.flipkart.com
+  • slap.flipkart.com (163.53.77.57)
+  • slap.pg.flipkart.com
+  • sm-pandora.flipkart.com
+  • sm-pl-aapi-preprod.flipkart.com
+  • sm-pl-aapi.flipkart.com (34.144.209.237)
+  • sm.finapi.flipkart.com (103.243.33.13)
+  • sonic.fdp.api.flipkart.com (34.36.209.50)
+  • spdy.flipkart.com
+  • static01.digital.flipkart.com
+  • static02.digital.flipkart.com
+  • static03.digital.flipkart.com (23.76.157.98)
+  • static11.digital.flipkart.com
+  • static13.digital.flipkart.com
+  • stories.flipkart.com (192.124.249.115)
+  • stream-hyd.flipkart.com (163.53.76.171)
+  • stream.flipkart.com (103.243.32.91)
+  • strm11.digital.flipkart.com
+  • strm13.digital.flipkart.com
+  • superset.pricing2.cloud.flipkart.com (34.149.201.2)
+  • tech.flipkart.com (163.53.76.86)
+  • test2.flipkart.com
+  • test3.flipkart.com (163.53.76.58)
+  • test4.flipkart.com
+  • travel.flipkart.com (34.95.116.11)
+  • travelqa.flipkart.com (23.196.3.202)
+  • uat.edigateway.flipkart.com
+  • uat.fpg.flipkart.com (103.243.33.45)
+  • upi-gateway-pg.flipkart.com
+  • upi-gateway-preprod.flipkart.com
+  • upi-gateway-prod.flipkart.com
+  • upi-pg-cs.flipkart.com
+  • upi-pg.flipkart.com
+  • upi-preprod.flipkart.com
+  • upi-prod-cs.flipkart.com
+  • upi-prod.flipkart.com
+  • upi.pg.rome.api.flipkart.com (163.53.77.10)
+  • upi.rome.api.flipkart.com (103.243.33.39)
+  • ups.flipkart.com
+  • vast.ads.flipkart.com (35.207.233.148)
+  • vendorhub.flipkart.com (163.53.76.10)
+  • vendorsupport.flipkart.com (162.159.140.147)
+  • ventures.flipkart.com (34.117.88.17)
+  • website-stage1.flipkart.com
+  • website-stage10.flipkart.com
+  • website-stage2.flipkart.com
+  • website-stage7.flipkart.com
+  • weread.flipkart.com
+  • wooster.flipkart.com
+  • wv-seller.flipkart.com
+  • www-sp.flipkart.com
+  • www.1.fdp.api.flipkart.com
+  • www.1.upi.rome.api.flipkart.com
+  • www.2.fdp.api.flipkart.com
+  • www.2.fpay.flipkart.com
+  • www.2.upi-gateway-prod.flipkart.com
+  • www.2.upi.rome.api.flipkart.com
+  • www.ac.flipkart.com
+  • www.accounting.prod.gateway.flipkart.com
+  • www.accounting.uat.gateway.flipkart.com
+  • www.acxw-erm-prd.fkipl.flipkart.com
+  • www.adp.flipkart.com
+  • www.ads.cloud.flipkart.com
+  • www.affiliate.flipkart.com
+  • www.api.translation.cloud.flipkart.com
+  • www.beta-homeservice.flipkart.com
+  • www.brandhub.flipkart.com
+  • www.brands.flipkart.com
+  • www.chat.flipkart.com
+  • www.chat.pg.flipkart.com
+  • www.checkout.cloud.flipkart.com
+  • www.console.cloud.flipkart.com
+  • www.cri-trino.flipkart.com
+  • www.ctrls-ldap-slave.nm.flipkart.com
+  • www.ctrlw-rpaocapp.fkipl.flipkart.com
+  • www.delivery.seller.flipkart.com
+  • www.dummy.flipkart.com
+  • www.edigateway-prod.api.flipkart.com
+  • www.edigateway-uat.api.flipkart.com
+  • www.ekl-argo.flipkart.com
+  • www.ekl-fm-during.flipkart.com
+  • www.ekl-fm-ui.nm.flipkart.com
+  • www.ekl-port-app.flipkart.com
+  • www.enrich.flipkart.com
+  • www.enterprise.flipkart.com
+  • www.fact-extractor-preprod.flipkart.com
+  • www.fact-extractor.flipkart.com
+  • www.flipkart.com (163.53.76.86)
+  • www.fpay.flipkart.com
+  • www.ftcollections.flipkart.com
+  • www.gibraltar-preprod.flipkart.com
+  • www.gibraltar.flipkart.com
+  • www.happyattach.flipkart.com
+  • www.healthplus.flipkart.com
+  • www.homeservice.flipkart.com
+  • www.hubsystem.flipkart.com
+  • www.icapws.flipkart.com
+  • www.infosecawareness.flipkart.com
+  • www.insights-preprod.flipkart.com
+  • www.insurance.flipkart.com
+  • www.jeeves.flipkart.com
+  • www.l.flipkart.com
+  • www.listings.flipkart.com
+  • www.m.flipkart.com
+  • www.mail.flipkart.com
+  • www.maps.flipkart.com
+  • www.neo.flipkart.com
+  • www.nm-ldap-slave.nm.flipkart.com
+  • www.ondc-preprod.api.flipkart.com
+  • www.ondc.api.flipkart.com
+  • www.pandora.flipkart.com
+  • www.pandora.preprod.flipkart.com
+  • www.partner.flipkart.com (163.53.76.76)
+  • www.partners.flipkart.com (163.53.76.76)
+  • www.payments.flipkart.com
+  • www.preprod-adp.flipkart.com
+  • www.preprod.finapi.flipkart.com
+  • www.preprod.flipkart.com
+  • www.pricing.cloud.flipkart.com
+  • www.retailerhub.flipkart.com
+  • www.securechat.flipkart.com
+  • www.seller.flipkart.com (163.53.76.21)
+  • www.sentry.flipkart.com
+  • www.slap.flipkart.com
+  • www.slap.pg.flipkart.com
+  • www.sm-pandora.flipkart.com
+  • www.sm-pl-aapi-preprod.flipkart.com
+  • www.sm.finapi.flipkart.com
+  • www.sonic.fdp.api.flipkart.com
+  • www.stories.flipkart.com
+  • www.stream-hyd.flipkart.com
+  • www.stream.flipkart.com
+  • www.travel.flipkart.com
+  • www.travelqa.flipkart.com
+  • www.uat.edigateway.flipkart.com
+  • www.upi-gateway-pg.flipkart.com
+  • www.upi-gateway-preprod.flipkart.com
+  • www.upi-gateway-prod.flipkart.com
+  • www.upi-pg-cs.flipkart.com
+  • www.upi-pg.flipkart.com
+  • www.upi-preprod.flipkart.com
+  • www.upi-prod-cs.flipkart.com
+  • www.upi-prod.flipkart.com
+  • www.upi.pg.rome.api.flipkart.com
+  • www.upi.rome.api.flipkart.com
+  • www.vast.ads.flipkart.com
+  • www.vendorhub.flipkart.com
+  • www.ventures.flipkart.com
+  • www.wooster.flipkart.com
+  • www.zion-stage1.flipkart.com
+  • yahoo.store.flipkart.com (103.243.32.90)
+  • yono.store.flipkart.com (103.243.32.90)
+  • zion-stage1.flipkart.com (10.83.37.15)
+  • zion-stage10.flipkart.com (10.83.37.15)
+  • zion-stage11.flipkart.com (10.83.37.15)
+  • zion-stage12.flipkart.com (10.83.37.15)
+  • zion-stage13.flipkart.com (10.83.37.15)
+  • zion-stage14.flipkart.com (10.83.37.15)
+  • zion-stage15.flipkart.com (10.83.37.15)
+  • zion-stage16.flipkart.com (10.83.37.15)
+  • zion-stage17.flipkart.com (10.83.37.15)
+  • zion-stage18.flipkart.com (10.83.37.15)
+  • zion-stage19.flipkart.com (10.83.37.15)
+  • zion-stage2.flipkart.com (10.83.37.15)
+  • zion-stage20.flipkart.com (10.83.37.15)
+  • zion-stage3.flipkart.com (10.83.37.15)
+  • zion-stage4.flipkart.com (10.83.37.15)
+  • zion-stage5.flipkart.com (10.83.37.15)
+  • zion-stage6.flipkart.com (10.83.37.15)
+  • zion-stage7.flipkart.com (10.83.37.15)
+  • zion-stage8.flipkart.com (10.83.37.15)
+  • zion-stage9.flipkart.com (10.83.37.15)
+
+======================================================================
+4. WEBSITE METADATA
+======================================================================
+
+Page Title: Online Shopping India Mobile, Cameras, Lifestyle & more Online @ Flipkart.com
+
+Meta Tags:
+  apple-mobile-web-app-capable: yes
+  charset: UTF-8
+  viewport: width=device-width,minimum-scale=1,user-scalable=no
+  al:android:url: https://www.flipkart.com/
+  al:ios:url: https://www.flipkart.com/
+  theme-color: #2874f0
+  keywords: Online Shopping, India, Books, Store, Flipkart
+  description: Flipkart.com - India's best website to buy wide range of products incl...
+  og:title: Online Shopping India Mobile, Cameras, Lifestyle & more Online @ Flipk...
+  og:url: http://www.flipkart.com/
+
+Links Analysis:
+  Internal Links : 406
+  External Links : 6
+  Social Links   : 4
+
+Social Media Links:
+  • https://www.twitter.com/flipkart
+  • https://www.youtube.com/flipkart
+  • https://www.facebook.com/flipkart
+  • https://www.instagram.com/flipkart
+
+Phone Numbers Found:
+  • 044-45614700
+  • 044-67415800
+
+Detected Technologies: React, Vue.js
+
+======================================================================
+5. PUBLICLY ACCESSIBLE RESOURCES
+======================================================================
+
+Website Resources:
+  Images      : 58
+  Scripts     : 21
+  Stylesheets : 1
+  Forms       : 1
+
+Sample Internal Links (first 20):
+  • https://flipkart.com/bags-wallets-belts/handbags-clutches/handbags/pr?sid=reh,ihu,m08
+  • https://flipkart.com/helpcentre?otracker=footer_navlinks
+  • https://flipkart.com/q/best-air-cooler?otracker=undefined_footer
+  • https://flipkart.com/baby-care/baby-food/pr?sid=kyh,arw&otracker=undefined_footer
+  • https://flipkart.com/the-gift-card-store
+  • https://flipkart.com/samsung-galaxy-z-flip5-mint-256-gb/p/itm3038611e95123?otracker=undefined_footer
+  • https://flipkart.com/laptops/hp~brand/pr?sid=6bo,b5g&otracker=undefined_footer
+  • https://flipkart.com/q/shacket?otracker=undefined_footer
+  • https://flipkart.com/computers/monitors/pr?sid=6bo%2C9no&fm=neo%2Fmerchandising&iid=M_ce1a6f68-d7d2-4ae1-875c-0d0877d9a11f_2_372UD5BXDFYS_MC.ECL5SFI77NSY&otracker1=hp_rich_navigation_PINNED_neo%2Fmerchandising_NA_NAV_EXPANDABLE_navigationCard_cc_3_L2_view-all&cid=ECL5SFI77NSY&p%5B%5D=facets.fulfilled_by%255B%255D%3DFlipkart%2BAssured&p%5B%5D=facets.brand%255B%255D%3Dacer&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTY1OTkiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJ0aXRsZSI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ0aXRsZSIsImluZmVyZW5jZVR5cGUiOiJUSVRMRSIsInZhbHVlcyI6WyJNb25pdG9ycyJdLCJ2YWx1ZVR5cGUiOiJNVUxUSV9WQUxVRUQifX0sImhlcm9QaWQiOnsic2luZ2xlVmFsdWVBdHRyaWJ1dGUiOnsia2V5IjoiaGVyb1BpZCIsImluZmVyZW5jZVR5cGUiOiJQSUQiLCJ2YWx1ZSI6Ik1PTkdIUVM0R1ozQVdHQlYiLCJ2YWx1ZVR5cGUiOiJTSU5HTEVfVkFMVUVEIn19fX19
+  • https://flipkart.com/grocery/staples/atta-flours/wheat-atta/patanjali~brand/pr?sid=73z%2Cbpe%2C9da%2C1fd&marketplace=GROCERY&otracker=undefined_footer
+  • https://flipkart.com/grocery/staples/ghee-oils/sunflower-oil/fortune~brand/pr?sid=73z,bpe,4wu,4vo&marketplace=GROCERY&otracker=undefined_footer
+  • https://flipkart.com/earrings/pr?sid=mcr,96v,k9d&otracker=undefined_footer
+  • https://flipkart.com/q/lavender-colour-saree?otracker=undefined_footer
+  • https://flipkart.com/computers/computer-peripherals/printers-inks/printers/pr?sid=6bo%2Ctia%2Cffn%2Ct64&fm=neo%2Fmerchandising&iid=M_2731d14e-2583-4664-a065-6fc7ea504a6d_2_372UD5BXDFYS_MC.ES1XN5J8PT49&otracker1=hp_rich_navigation_PINNED_neo%2Fmerchandising_NA_NAV_EXPANDABLE_navigationCard_cc_2_L2_view-all&cid=ES1XN5J8PT49&p%5B%5D=facets.fulfilled_by%255B%255D%3DFlipkart%2BAssured&p%5B%5D=facets.brand%255B%255D%3DCanon&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTIzMzYiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJ0aXRsZSI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ0aXRsZSIsImluZmVyZW5jZVR5cGUiOiJUSVRMRSIsInZhbHVlcyI6WyJQcmludGVycyJdLCJ2YWx1ZVR5cGUiOiJNVUxUSV9WQUxVRUQifX0sImhlcm9QaWQiOnsic2luZ2xlVmFsdWVBdHRyaWJ1dGUiOnsia2V5IjoiaGVyb1BpZCIsImluZmVyZW5jZVR5cGUiOiJQSUQiLCJ2YWx1ZSI6IlBSTkRRQVI5S1pFS1NLUkYiLCJ2YWx1ZVR5cGUiOiJTSU5HTEVfVkFMVUVEIn19fX19
+  • https://flipkart.com/bags-wallets-belts/wallets-clutches/wallets/pr?sid=reh%2Ccca%2Ch76&otracker=undefined_footer
+  • https://flipkart.com/mens-footwear/sports-shoes/asics~brand/pr?sid=osp%2Ccil%2C1cu&otracker=undefined_footer
+  • https://flipkart.com/samsung-galaxy-s25-plus-5g-silver-shadow-256-gb/p/itm8d76a9b476932?otracker=undefined_footer
+  • https://flipkart.com/tvs-and-appliances-new-clp-store?param=53&fm=neo%2Fmerchandising&iid=M_400d2ac4-6f1f-4371-b98c-bd24243edff6_1_X1NCR146KC29_MC.4UPOJU3K4G9O&cid=4UPOJU3K4G9O
+  • https://flipkart.com/wishlist?link=home_wishlist
+  • https://flipkart.com/furniture/tv-units-cabinets/pr?sid=wwe,243&otracker=undefined_footer
+
+Sample External Links (first 15):
+  • https://corporate.flipkart.net/corporate-home
+  • https://www.flipkartcareers.com/?otracker=footer_navlinks
+  • https://www.cleartrip.com/
+  • https://fssai.gov.in/cms/food-safety-connect.php
+  • https://www.myntra.com/
+  • https://www.shopsy.in
+
+======================================================================
+                    END OF REPORT
+======================================================================
+
+Report saved: osint_report_flipkart_com_2026-01-13_20-17-04.txt
+Generated by: OSINT Reconnaissance Tool
+Disclaimer: This information was gathered from publicly available sources.
+            Use responsibly and ethically.

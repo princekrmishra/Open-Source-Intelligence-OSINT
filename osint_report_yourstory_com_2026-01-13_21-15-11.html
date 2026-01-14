@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Report - yourstory.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #f59e0b;
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #f59e0b;
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #a855f7;
+            font-size: 1.2em;
+        }
+        
+        .header .domain {
+            font-size: 1.8em;
+            color: #22c55e;
+            margin-top: 15px;
+            padding: 10px 30px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            border-radius: 25px;
+            display: inline-block;
+        }
+        
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-info span {
+            color: #a1a1aa;
+            font-size: 0.9em;
+        }
+        
+        .section {
+            background: linear-gradient(135deg, #141414 0%, #0d0d0d 100%);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid #27272a;
+        }
+        
+        .section-header {
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #27272a;
+        }
+        
+        .section-header.whois { 
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), transparent); 
+            border-left: 4px solid #a855f7;
+        }
+        .section-header.dns { 
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), transparent); 
+            border-left: 4px solid #22c55e;
+        }
+        .section-header.harvester { 
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), transparent); 
+            border-left: 4px solid #f59e0b;
+        }
+        .section-header.metadata { 
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), transparent); 
+            border-left: 4px solid #a855f7;
+        }
+        .section-header.resources { 
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), transparent); 
+            border-left: 4px solid #22c55e;
+        }
+        
+        .section-icon {
+            font-size: 1.8em;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .section-content {
+            padding: 25px;
+            background: #0a0a0a;
+        }
+        
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .data-item {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 3px solid #f59e0b;
+        }
+        
+        .data-item.highlight {
+            border-left-color: #22c55e;
+        }
+        
+        .data-label {
+            color: #a1a1aa;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        
+        .data-value {
+            color: #ffffff;
+            font-size: 1em;
+            word-break: break-word;
+        }
+        
+        .list-section {
+            margin-top: 20px;
+        }
+        
+        .list-title {
+            color: #f59e0b;
+            font-size: 1em;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        .item-list {
+            list-style: none;
+        }
+        
+        .item-list li {
+            padding: 8px 15px;
+            margin: 5px 0;
+            background: #1a1a1a;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            transition: background 0.2s;
+            color: #e4e4e7;
+        }
+        
+        .item-list li:hover {
+            background: #262626;
+        }
+        
+        .item-list li::before {
+            content: "›";
+            color: #22c55e;
+            margin-right: 10px;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            margin: 3px;
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid #a855f7;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #a855f7;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            border: 1px solid #27272a;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #22c55e;
+        }
+        
+        .stat-label {
+            color: #a1a1aa;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+        
+        .link-item {
+            display: block;
+            padding: 8px 15px;
+            margin: 5px 0;
+            background: #1a1a1a;
+            border-radius: 5px;
+            color: #f59e0b;
+            text-decoration: none;
+            font-size: 0.85em;
+            word-break: break-all;
+            transition: background 0.2s;
+        }
+        
+        .link-item:hover {
+            background: #262626;
+        }
+        
+        .link-item.external {
+            color: #a855f7;
+        }
+        
+        .link-item.social {
+            color: #a855f7;
+        }
+        
+        .email-item {
+            color: #22c55e;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #71717a;
+            font-size: 0.9em;
+            margin-top: 20px;
+            border-top: 1px solid #27272a;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            margin-left: 10px;
+        }
+        
+        .badge-count {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid #22c55e;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔍 OSINT Reconnaissance Report</h1>
+            <p class="subtitle">Comprehensive Domain Intelligence</p>
+            <div class="domain">yourstory.com</div>
+            <div class="meta-info">
+                <span>📅 Generated: 2026-01-13 21:15:11</span>
+                <span>🛠️ OSINT Recon Tool v1.0</span>
+            </div>
+        </div>
+        
+        <!-- 1. WHOIS Section -->
+        <div class="section">
+            <div class="section-header whois">
+                <span class="section-icon">📋</span>
+                <span class="section-title">WHOIS yourstory.com</span>
+            </div>
+            <div class="section-content">
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-label">Domain Name</div>
+                        <div class="data-value">YOURSTORY.COM</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Registrar</div>
+                        <div class="data-value">GoDaddy.com, LLC</div>
+                    </div>
+                    <div class="data-item highlight">
+                        <div class="data-label">Creation Date</div>
+                        <div class="data-value">2001-04-17</div>
+                    </div>
+                    <div class="data-item highlight">
+                        <div class="data-label">Expiry Date</div>
+                        <div class="data-value">2032-04-17</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Organization</div>
+                        <div class="data-value">Domains By Proxy, LLC</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Country</div>
+                        <div class="data-value">US</div>
+                    </div>
+                </div>
+                
+                <div class="list-section">
+                    <div class="list-title">Name Servers</div>
+                    <ul class="item-list">
+                                <li>MELANY.NS.CLOUDFLARE.COM</li>
+                        <li>SEAN.NS.CLOUDFLARE.COM</li>
+                    </ul>
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- 2. DNS Section -->
+        <div class="section">
+            <div class="section-header dns">
+                <span class="section-icon">🌐</span>
+                <span class="section-title">NSLookup yourstory.com</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="list-section">
+                    <div class="list-title">IPv4 Addresses</div>
+                    <ul class="item-list">
+                            <li>104.26.10.230</li>
+                        <li>104.26.11.230</li>
+                        <li>172.67.69.233</li>
+                    </ul>
+                </div>
+    
+                <div class="list-section">
+                    <div class="list-title">MX Records (Mail Servers)</div>
+                    <ul class="item-list">
+                                <li>yourstory.com	mail exchanger = 10 aspmx.l.google.com.</li>
+                        <li>yourstory.com	mail exchanger = 20 alt1.aspmx.l.google.com.</li>
+                        <li>yourstory.com	mail exchanger = 30 alt2.aspmx.l.google.com.</li>
+                        <li>yourstory.com	mail exchanger = 40 aspmx2.googlemail.com.</li>
+                        <li>yourstory.com	mail exchanger = 50 aspmx3.googlemail.com.</li>
+                    </ul>
+                </div>
+        
+                <div class="list-section">
+                    <div class="list-title">NS Records</div>
+                    <ul class="item-list">
+                                <li>melany.ns.cloudflare.com.</li>
+                        <li>sean.ns.cloudflare.com.</li>
+                    </ul>
+                </div>
+        
+                <div class="list-section">
+                    <div class="list-title">Hosting Information</div>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <div class="data-label">ISP</div>
+                            <div class="data-value">Cloudflare, Inc.</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Organization</div>
+                            <div class="data-value">Cloudflare, Inc.</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">AS Number</div>
+                            <div class="data-value">AS13335 Cloudflare, Inc.</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Location</div>
+                            <div class="data-value">Toronto, Canada</div>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- 3. Harvester Section -->
+        <div class="section">
+            <div class="section-header harvester">
+                <span class="section-icon">🔎</span>
+                <span class="section-title">theHarvester yourstory.com</span>
+    
+                <span class="badge badge-count">108 subdomains</span>
+                <span class="badge badge-count">2 emails</span>
+                <span class="badge badge-count">79 hosts</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="list-section">
+                    <div class="list-title">📧 Email Addresses</div>
+    <ul class="item-list">
+                        <li class="email-item">foundersoffice@yourstory.com</li>
+                        <li class="email-item">shradha@yourstory.com</li>
+                    </ul>
+
+                </div>
+                <div class="list-section">
+                    <div class="list-title">🌍 Subdomains</div>
+                    <ul class="item-list">
+                            <li>academy.yourstory.com</li>
+                        <li>accounts.yourstory.com</li>
+                        <li>airtelbusiness.yourstory.com <span style="color: #6b7280;">(198.202.211.1)</span></li>
+                        <li>alpha.yourstory.com</li>
+                        <li>amazonaiconclave.yourstory.com</li>
+                        <li>apponcloud.yourstory.com</li>
+                        <li>asamiya.yourstory.com <span style="color: #6b7280;">(104.26.11.230)</span></li>
+                        <li>awesome-builder.yourstory.com <span style="color: #6b7280;">(34.149.87.45)</span></li>
+                        <li>aws.yourstory.com <span style="color: #6b7280;">(34.149.87.45)</span></li>
+                        <li>backend.yourstory.com</li>
+                        <li>bangla.yourstory.com <span style="color: #6b7280;">(104.26.11.230)</span></li>
+                        <li>bengali.yourstory.com <span style="color: #6b7280;">(104.26.11.230)</span></li>
+                        <li>brands.yourstory.com <span style="color: #6b7280;">(198.202.211.1)</span></li>
+                        <li>brandsofindia.yourstory.com <span style="color: #6b7280;">(18.211.166.153)</span></li>
+                        <li>brandsofnewindia.yourstory.com <span style="color: #6b7280;">(34.217.231.110)</span></li>
+                        <li>budget.yourstory.com <span style="color: #6b7280;">(34.149.87.45)</span></li>
+                        <li>careers.yourstory.com <span style="color: #6b7280;">(104.26.10.230)</span></li>
+                        <li>cdn.yourstory.com <span style="color: #6b7280;">(3.168.73.55)</span></li>
+                        <li>chhattisgarh.yourstory.com <span style="color: #6b7280;">(18.211.166.153)</span></li>
+                        <li>club.yourstory.com <span style="color: #6b7280;">(34.202.203.47)</span></li>
+                        <li>communities.yourstory.com <span style="color: #6b7280;">(34.210.109.146)</span></li>
+                        <li>contact.yourstory.com <span style="color: #6b7280;">(34.149.87.45)</span></li>
+                        <li>contacts.yourstory.com</li>
+                        <li>conversations.yourstory.com</li>
+                        <li>covid-19-tributes.yourstory.com <span style="color: #6b7280;">(34.217.231.110)</span></li>
+                        <li>datasheets.yourstory.com</li>
+                        <li>dellforstartups.yourstory.com <span style="color: #6b7280;">(104.26.10.230)</span></li>
+                        <li>devsparks.yourstory.com <span style="color: #6b7280;">(198.202.211.1)</span></li>
+                        <li>docs.yourstory.com</li>
+                        <li>education.yourstory.com <span style="color: #6b7280;">(146.190.8.92)</span></li>
+                        <li>entrepreneurhub.yourstory.com <span style="color: #6b7280;">(198.202.211.1)</span></li>
+                        <li>events.yourstory.com <span style="color: #6b7280;">(198.202.211.1)</span></li>
+                        <li>events22-23.yourstory.com <span style="color: #6b7280;">(198.202.211.1)</span></li>
+                        <li>feeds.yourstory.com</li>
+                        <li>forms.yourstory.com <span style="color: #6b7280;">(169.150.249.167)</span></li>
+                        <li>funding-course.yourstory.com</li>
+                        <li>funding-guide.yourstory.com</li>
+                        <li>futureofwork.yourstory.com <span style="color: #6b7280;">(104.26.11.230)</span></li>
+                        <li>futurereadyapps.yourstory.com <span style="color: #6b7280;">(20.198.80.99)</span></li>
+                        <li>gujarati.yourstory.com <span style="color: #6b7280;">(104.26.10.230)</span></li>
+                        <li>helpdesk.yourstory.com <span style="color: #6b7280;">(18.211.166.153)</span></li>
+                        <li>her.yourstory.com <span style="color: #6b7280;">(104.26.10.230)</span></li>
+                        <li>herstory.yourstory.com <span style="color: #6b7280;">(104.26.10.230)</span></li>
+                        <li>hindi.yourstory.com</li>
+                        <li>images.yourstory.com <span style="color: #6b7280;">(104.26.11.230)</span></li>
+                        <li>jobs.yourstory.com <span style="color: #6b7280;">(172.67.69.233)</span></li>
+                        <li>kannada.yourstory.com</li>
+                        <li>live-techsparks.yourstory.com</li>
+                        <li>lnk.nc.yourstory.com <span style="color: #6b7280;">(202.162.242.54)</span></li>
+                        <li>lnk2.nc.yourstory.com <span style="color: #6b7280;">(3.6.218.40)</span></li>
+                        <li style="color: #fbbf24;">... and 58 more</li>
+                    </ul>
+                </div>
+    
+                <div class="list-section">
+                    <div class="list-title">🖥️ Hosts (Subdomain → IP Mappings) <span class="badge badge-count">79 resolved</span></div>
+                    <ul class="item-list">
+                                <li><span style="color: #f59e0b;">airtelbusiness.yourstory.com</span> → <span style="color: #22c55e;">198.202.211.1</span></li>
+                        <li><span style="color: #f59e0b;">asamiya.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">awesome-builder.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">aws.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">bangla.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">bengali.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">brands.yourstory.com</span> → <span style="color: #22c55e;">198.202.211.1</span></li>
+                        <li><span style="color: #f59e0b;">brandsofindia.yourstory.com</span> → <span style="color: #22c55e;">18.211.166.153</span></li>
+                        <li><span style="color: #f59e0b;">brandsofnewindia.yourstory.com</span> → <span style="color: #22c55e;">34.217.231.110</span></li>
+                        <li><span style="color: #f59e0b;">budget.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">careers.yourstory.com</span> → <span style="color: #22c55e;">104.26.10.230</span></li>
+                        <li><span style="color: #f59e0b;">cdn.yourstory.com</span> → <span style="color: #22c55e;">3.168.73.55</span></li>
+                        <li><span style="color: #f59e0b;">chhattisgarh.yourstory.com</span> → <span style="color: #22c55e;">18.211.166.153</span></li>
+                        <li><span style="color: #f59e0b;">club.yourstory.com</span> → <span style="color: #22c55e;">34.202.203.47</span></li>
+                        <li><span style="color: #f59e0b;">communities.yourstory.com</span> → <span style="color: #22c55e;">34.210.109.146</span></li>
+                        <li><span style="color: #f59e0b;">contact.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">covid-19-tributes.yourstory.com</span> → <span style="color: #22c55e;">34.217.231.110</span></li>
+                        <li><span style="color: #f59e0b;">dellforstartups.yourstory.com</span> → <span style="color: #22c55e;">104.26.10.230</span></li>
+                        <li><span style="color: #f59e0b;">devsparks.yourstory.com</span> → <span style="color: #22c55e;">198.202.211.1</span></li>
+                        <li><span style="color: #f59e0b;">education.yourstory.com</span> → <span style="color: #22c55e;">146.190.8.92</span></li>
+                        <li><span style="color: #f59e0b;">entrepreneurhub.yourstory.com</span> → <span style="color: #22c55e;">198.202.211.1</span></li>
+                        <li><span style="color: #f59e0b;">events.yourstory.com</span> → <span style="color: #22c55e;">198.202.211.1</span></li>
+                        <li><span style="color: #f59e0b;">events22-23.yourstory.com</span> → <span style="color: #22c55e;">198.202.211.1</span></li>
+                        <li><span style="color: #f59e0b;">forms.yourstory.com</span> → <span style="color: #22c55e;">169.150.249.167</span></li>
+                        <li><span style="color: #f59e0b;">futureofwork.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">futurereadyapps.yourstory.com</span> → <span style="color: #22c55e;">20.198.80.99</span></li>
+                        <li><span style="color: #f59e0b;">gujarati.yourstory.com</span> → <span style="color: #22c55e;">104.26.10.230</span></li>
+                        <li><span style="color: #f59e0b;">helpdesk.yourstory.com</span> → <span style="color: #22c55e;">18.211.166.153</span></li>
+                        <li><span style="color: #f59e0b;">her.yourstory.com</span> → <span style="color: #22c55e;">104.26.10.230</span></li>
+                        <li><span style="color: #f59e0b;">herstory.yourstory.com</span> → <span style="color: #22c55e;">104.26.10.230</span></li>
+                        <li><span style="color: #f59e0b;">images.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">jobs.yourstory.com</span> → <span style="color: #22c55e;">172.67.69.233</span></li>
+                        <li><span style="color: #f59e0b;">lnk.nc.yourstory.com</span> → <span style="color: #22c55e;">202.162.242.54</span></li>
+                        <li><span style="color: #f59e0b;">lnk2.nc.yourstory.com</span> → <span style="color: #22c55e;">3.6.218.40</span></li>
+                        <li><span style="color: #f59e0b;">mail.yourstory.com</span> → <span style="color: #22c55e;">142.250.183.243</span></li>
+                        <li><span style="color: #f59e0b;">malayalam.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">marathi.yourstory.com</span> → <span style="color: #22c55e;">172.67.69.233</span></li>
+                        <li><span style="color: #f59e0b;">mobilesparks.yourstory.com</span> → <span style="color: #22c55e;">104.26.10.230</span></li>
+                        <li><span style="color: #f59e0b;">mobisparks.yourstory.com</span> → <span style="color: #22c55e;">104.26.10.230</span></li>
+                        <li><span style="color: #f59e0b;">mtamil.yourstory.com</span> → <span style="color: #22c55e;">34.120.239.224</span></li>
+                        <li><span style="color: #f59e0b;">myaccount.yourstory.com</span> → <span style="color: #22c55e;">172.67.69.233</span></li>
+                        <li><span style="color: #f59e0b;">nasscom-10000-startups.yourstory.com</span> → <span style="color: #22c55e;">34.202.203.47</span></li>
+                        <li><span style="color: #f59e0b;">nextjs-prod.yourstory.com</span> → <span style="color: #22c55e;">172.67.69.233</span></li>
+                        <li><span style="color: #f59e0b;">odia.yourstory.com</span> → <span style="color: #22c55e;">172.67.69.233</span></li>
+                        <li><span style="color: #f59e0b;">offer.yourstory.com</span> → <span style="color: #22c55e;">172.64.149.213</span></li>
+                        <li><span style="color: #f59e0b;">punjabi.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">smb.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">smbstory.yourstory.com</span> → <span style="color: #22c55e;">104.26.10.230</span></li>
+                        <li><span style="color: #f59e0b;">social.yourstory.com</span> → <span style="color: #22c55e;">172.67.69.233</span></li>
+                        <li><span style="color: #f59e0b;">ssl.yourstory.com</span> → <span style="color: #22c55e;">18.136.115.160</span></li>
+                        <li><span style="color: #f59e0b;">startup-league.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">startup-watchlist.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">startupleague.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">student.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">studio.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">style-guide.yourstory.com</span> → <span style="color: #22c55e;">216.239.36.21</span></li>
+                        <li><span style="color: #f59e0b;">tamil.yourstory.com</span> → <span style="color: #22c55e;">172.67.69.233</span></li>
+                        <li><span style="color: #f59e0b;">tech30.yourstory.com</span> → <span style="color: #22c55e;">34.217.231.110</span></li>
+                        <li><span style="color: #f59e0b;">techsparks.yourstory.com</span> → <span style="color: #22c55e;">198.202.211.1</span></li>
+                        <li><span style="color: #f59e0b;">telugu.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">testimonial.yourstory.com</span> → <span style="color: #22c55e;">216.24.57.251</span></li>
+                        <li><span style="color: #f59e0b;">urdu.yourstory.com</span> → <span style="color: #22c55e;">172.67.69.233</span></li>
+                        <li><span style="color: #f59e0b;">userfilescdn.yourstory.com</span> → <span style="color: #22c55e;">3.167.212.39</span></li>
+                        <li><span style="color: #f59e0b;">videobanking.yourstory.com</span> → <span style="color: #22c55e;">104.26.10.230</span></li>
+                        <li><span style="color: #f59e0b;">visual.yourstory.com</span> → <span style="color: #22c55e;">34.210.109.146</span></li>
+                        <li><span style="color: #f59e0b;">weekender.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">www.awesome-builder.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">www.aws.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">www.beats.yourstory.com</span> → <span style="color: #22c55e;">192.0.78.24</span></li>
+                        <li><span style="color: #f59e0b;">www.budget.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">www.contact.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">www.quiz-ctmf.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">www.startup-league.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">www.startup-watchlist.yourstory.com</span> → <span style="color: #22c55e;">34.149.87.45</span></li>
+                        <li><span style="color: #f59e0b;">www.startupleague.yourstory.com</span> → <span style="color: #22c55e;">199.15.163.138</span></li>
+                        <li><span style="color: #f59e0b;">www.yourstory.com</span> → <span style="color: #22c55e;">104.26.11.230</span></li>
+                        <li><span style="color: #f59e0b;">yesfintech.yourstory.com</span> → <span style="color: #22c55e;">34.217.231.110</span></li>
+                        <li><span style="color: #f59e0b;">ys-events.yourstory.com</span> → <span style="color: #22c55e;">198.202.211.1</span></li>
+                        <li><span style="color: #f59e0b;">ysimages.yourstory.com</span> → <span style="color: #22c55e;">172.67.69.233</span></li>
+                    </ul>
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- 4. Metadata Section -->
+        <div class="section">
+            <div class="section-header metadata">
+                <span class="section-icon">📄</span>
+                <span class="section-title">Website Metadata</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="data-item" style="margin-bottom: 20px;">
+                    <div class="data-label">Page Title</div>
+                    <div class="data-value" style="font-size: 1.2em;">YourStory | Stories about startups & entrepreneurships</div>
+                </div>
+    
+                <div class="list-section">
+                    <div class="list-title">Meta Tags</div>
+                    <div class="data-grid">
+        
+                        <div class="data-item">
+                            <div class="data-label">charset</div>
+                            <div class="data-value">utf-8</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">viewport</div>
+                            <div class="data-value">width=device-width, initial-scale=1</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">description</div>
+                            <div class="data-value">YourStory.com is India's biggest platform dedicated to foster the startup ecosystem via entrepreneur...</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">robots</div>
+                            <div class="data-value">max-image-preview:large</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:title</div>
+                            <div class="data-value">YourStory | Stories about startups & entrepreneurships</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:description</div>
+                            <div class="data-value">YourStory.com is India's biggest platform dedicated to foster the startup ecosystem via entrepreneur...</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:url</div>
+                            <div class="data-value">https://yourstory.com</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:site_name</div>
+                            <div class="data-value">YourStory.com</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:locale</div>
+                            <div class="data-value">en_US</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:type</div>
+                            <div class="data-value">website</div>
+                        </div>
+            
+                    </div>
+                </div>
+        
+                <div class="list-section">
+                    <div class="list-title">🔧 Detected Technologies</div>
+                    <div>
+                                <span class="tag">Bootstrap</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">WordPress</span>
+
+                    </div>
+                </div>
+        
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">180</div>
+                        <div class="stat-label">Internal Links</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">External Links</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Social Links</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">111</div>
+                        <div class="stat-label">Images</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 5. Resources Section -->
+        <div class="section">
+            <div class="section-header resources">
+                <span class="section-icon">🔗</span>
+                <span class="section-title">Publicly Accessible Resources</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="list-section">
+                    <div class="list-title">Social Media Links</div>
+                            <a href="https://www.instagram.com/yourstory_com/" target="_blank" class="link-item social">https://www.instagram.com/yourstory_com/</a>
+                    <a href="https://www.youtube.com/yourstorytv" target="_blank" class="link-item social">https://www.youtube.com/yourstorytv</a>
+                    <a href="https://twitter.com/YourStoryCo" target="_blank" class="link-item social">https://twitter.com/YourStoryCo</a>
+                    <a href="https://www.facebook.com/yourstorycom/" target="_blank" class="link-item social">https://www.facebook.com/yourstorycom/</a>
+                </div>
+
+                <div class="list-section">
+                    <div class="list-title">Internal Links (Sample)</div>
+                            <a href="https://yourstory.com/category/insight" target="_blank" class="link-item">https://yourstory.com/category/insight</a>
+                    <a href="https://yourstory.com/2025/11/how-ankit-agrawal-built-insurancedekho-one-district-at-a-time" target="_blank" class="link-item">https://yourstory.com/2025/11/how-ankit-agrawal-built-insurancedekho-one-district-at-a-time</a>
+                    <a href="https://yourstory.com/2026/01/indias-founders-using-technology-build-long-term" target="_blank" class="link-item">https://yourstory.com/2026/01/indias-founders-using-technology-build-long-term</a>
+                    <a href="https://yourstory.com/2026/01/meesho-logistics-cheat-code-valmo-powering-value-commerce-growth" target="_blank" class="link-item">https://yourstory.com/2026/01/meesho-logistics-cheat-code-valmo-powering-value-commerce-growth</a>
+                    <a href="https://yourstory.com/smbstory/new-age-beverage-brands-reinventing-indias-chai-coffee-culture" target="_blank" class="link-item">https://yourstory.com/smbstory/new-age-beverage-brands-reinventing-indias-chai-coffee-culture</a>
+                    <a href="https://yourstory.com/search?page=1&category=Sports" target="_blank" class="link-item">https://yourstory.com/search?page=1&category=Sports</a>
+                    <a href="https://yourstory.com/herstory/2025/12/pranavi-urs-becomes-first-indian-woman-to-win-a-pro-golf-title-in-a-mixed-gender-field" target="_blank" class="link-item">https://yourstory.com/herstory/2025/12/pranavi-urs-becomes-first-indian-woman-to-win-a-pro-golf-title-in-a-mixed-gender-field</a>
+                    <a href="https://yourstory.com/search?page=1&category=Announcement" target="_blank" class="link-item">https://yourstory.com/search?page=1&category=Announcement</a>
+                    <a href="https://yourstory.com/2026/01/india-post-delivery-logistics-chain-jyotiraditya-scindia" target="_blank" class="link-item">https://yourstory.com/2026/01/india-post-delivery-logistics-chain-jyotiraditya-scindia</a>
+                    <a href="https://yourstory.com/companies/neuralgarage" target="_blank" class="link-item">https://yourstory.com/companies/neuralgarage</a>
+                    <a href="https://yourstory.com/companies/fabrik" target="_blank" class="link-item">https://yourstory.com/companies/fabrik</a>
+                    <a href="https://yourstory.com/search?page=1&category=In%2520Depth" target="_blank" class="link-item">https://yourstory.com/search?page=1&category=In%2520Depth</a>
+                    <a href="https://yourstory.com/category/ys-interview" target="_blank" class="link-item">https://yourstory.com/category/ys-interview</a>
+                    <a href="https://yourstory.com/herstory/2025/11/india-women-cricket-world-cup-australia" target="_blank" class="link-item">https://yourstory.com/herstory/2025/11/india-women-cricket-world-cup-australia</a>
+                    <a href="https://yourstory.com/partner-with-us" target="_blank" class="link-item">https://yourstory.com/partner-with-us</a>
+                    <p style="color: #9ca3af; padding: 10px;">... and 165 more</p>
+                </div>
+
+                <div class="list-section">
+                    <div class="list-title">External Links (Sample)</div>
+                            <a href="https://the-captable.com/2026/01/historically-wealthiest-old-cities-are-its-weakest-online-shoppers" target="_blank" class="link-item external">https://the-captable.com/2026/01/historically-wealthiest-old-cities-are-its-weakest-online-shoppers</a>
+                    <a href="https://yourstory-events-2022-23.webflow.io/pitch-to-us" target="_blank" class="link-item external">https://yourstory-events-2022-23.webflow.io/pitch-to-us</a>
+                    <a href="https://yourstory-events-2022-23.webflow.io/ts-startup-portfolio" target="_blank" class="link-item external">https://yourstory-events-2022-23.webflow.io/ts-startup-portfolio</a>
+                    <a href="https://the-captable.com/author/nikhilpatwardhan" target="_blank" class="link-item external">https://the-captable.com/author/nikhilpatwardhan</a>
+                    <a href="https://the-captable.com/" target="_blank" class="link-item external">https://the-captable.com/</a>
+                    <a href="https://the-captable.com/2026/01/org-chart-payu-india-fintech-anirban-mukherjee" target="_blank" class="link-item external">https://the-captable.com/2026/01/org-chart-payu-india-fintech-anirban-mukherjee</a>
+                    <a href="https://the-captable.com/2026/01/aryaags-80-million-round-tests-whether-2026-will-be-agritechs-breakout-year" target="_blank" class="link-item external">https://the-captable.com/2026/01/aryaags-80-million-round-tests-whether-2026-will-be-agritechs-breakout-year</a>
+                    <a href="https://form.jotform.com/241131402067038" target="_blank" class="link-item external">https://form.jotform.com/241131402067038</a>
+                    <a href="https://thebharatproject.co.in/" target="_blank" class="link-item external">https://thebharatproject.co.in/</a>
+                    <a href="https://the-captable.com/author/parvathi-benu" target="_blank" class="link-item external">https://the-captable.com/author/parvathi-benu</a>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Generated by OSINT Reconnaissance Tool</p>
+            <p style="margin-top: 10px;">⚠️ This information was gathered from publicly available sources. Use responsibly and ethically.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,280 @@
+
+======================================================================
+                    OSINT RECONNAISSANCE REPORT
+======================================================================
+
+Target Domain  : yourstory.com
+Report Generated: 2026-01-13 21:15:11
+Tool           : OSINT Reconnaissance Tool v1.0
+
+======================================================================
+                    COLLECTED OSINT SUMMARY
+======================================================================
+
+This report contains comprehensive intelligence gathered from multiple
+public sources including WHOIS databases, DNS records, certificate
+transparency logs, and website analysis.
+
+======================================================================
+1. DOMAIN OWNERSHIP DETAILS (WHOIS)
+======================================================================
+
+Domain Name    : YOURSTORY.COM
+Registrar      : GoDaddy.com, LLC
+Organization   : Domains By Proxy, LLC
+Country        : US
+
+Creation Date  : 2001-04-17
+Expiry Date    : 2032-04-17
+Updated Date   : 2026-01-13
+
+Name Servers:
+  • MELANY.NS.CLOUDFLARE.COM
+  • SEAN.NS.CLOUDFLARE.COM
+
+Status: client delete prohibited, client renew prohibited, client transfer prohibited
+
+======================================================================
+2. IP ADDRESS & DNS RECORDS
+======================================================================
+
+IPv4 Addresses:
+  • 104.26.10.230
+  • 104.26.11.230
+  • 172.67.69.233
+
+MX Records (Mail Servers):
+  • yourstory.com	mail exchanger = 10 aspmx.l.google.com.
+  • yourstory.com	mail exchanger = 20 alt1.aspmx.l.google.com.
+  • yourstory.com	mail exchanger = 30 alt2.aspmx.l.google.com.
+  • yourstory.com	mail exchanger = 40 aspmx2.googlemail.com.
+  • yourstory.com	mail exchanger = 50 aspmx3.googlemail.com.
+
+NS Records (Name Servers):
+  • melany.ns.cloudflare.com.
+  • sean.ns.cloudflare.com.
+
+TXT Records:
+  • yourstory.com	text = "MS=ms29516212"
+  • yourstory.com	text = "facebook-domain-verification=m4cjv1c6hguongnvdmkkekjqlrxk9v"
+  • yourstory.com	text = "google-site-verification=UXhVkDNBgjBB13XkF7d0Y0VWVsM84IK7IhcDuUByCPk"
+  • yourstory.com	text = "google-site-verification=VprFPXJVCKau8TEDsAkbayGQVStScFnGu8TaDJ3k-yo"
+  • yourstory.com	text = "google-site-verification=XeAmKzJzrR-FuJ69h_HWJan8XNjfKdPFWvjbEaLNR4Y"
+  • yourstory.com	text = "google-site-verification=f7w3QhObCiCYZPDC5k-WKAblgphUmZ0dKcVgHdlWq-g"
+  • yourstory.com	text = "google-site-verification=h3SCAeRduxphNXNMWQHtTGkESyqkyfoaVKOUhI5j6Kk"
+  • yourstory.com	text = "google-site-verification=oFCE5ui2bUio1djtqDMbwcjEKfEPLVnvT7gZSl5Zazg"
+  • yourstory.com	text = "google-site-verification=tdJ7kxHGzKam5eqP3NrvZcEwcT-ONqtDLmZkOoMY6-Q"
+  • yourstory.com	text = "google-site-verification=wU_saEQx5nnCBbjAMDSFr4TnujtgdIt4PO4qnDidzJM"
+  • yourstory.com	text = "proxy-ssl.webflow.com"
+  • yourstory.com	text = "v=spf1 include:_spf.google.com include:amazonses.com ip4:54.240.30.251 include:ncapp02.com include:spf.mandrillapp.com ~all"
+
+Hosting Information:
+  ISP          : Cloudflare, Inc.
+  Organization : Cloudflare, Inc.
+  AS Number    : AS13335 Cloudflare, Inc.
+  Location     : Toronto, Canada
+
+======================================================================
+3. EMAILS & SUBDOMAINS (theHarvester-style)
+======================================================================
+
+Emails Discovered (2):
+  • foundersoffice@yourstory.com
+  • shradha@yourstory.com
+
+Subdomains Discovered (108):
+  • academy.yourstory.com
+  • accounts.yourstory.com
+  • airtelbusiness.yourstory.com (198.202.211.1)
+  • alpha.yourstory.com
+  • amazonaiconclave.yourstory.com
+  • apponcloud.yourstory.com
+  • asamiya.yourstory.com (104.26.11.230)
+  • awesome-builder.yourstory.com (34.149.87.45)
+  • aws.yourstory.com (34.149.87.45)
+  • backend.yourstory.com
+  • bangla.yourstory.com (104.26.11.230)
+  • bengali.yourstory.com (104.26.11.230)
+  • brands.yourstory.com (198.202.211.1)
+  • brandsofindia.yourstory.com (18.211.166.153)
+  • brandsofnewindia.yourstory.com (34.217.231.110)
+  • budget.yourstory.com (34.149.87.45)
+  • careers.yourstory.com (104.26.10.230)
+  • cdn.yourstory.com (3.168.73.55)
+  • chhattisgarh.yourstory.com (18.211.166.153)
+  • club.yourstory.com (34.202.203.47)
+  • communities.yourstory.com (34.210.109.146)
+  • contact.yourstory.com (34.149.87.45)
+  • contacts.yourstory.com
+  • conversations.yourstory.com
+  • covid-19-tributes.yourstory.com (34.217.231.110)
+  • datasheets.yourstory.com
+  • dellforstartups.yourstory.com (104.26.10.230)
+  • devsparks.yourstory.com (198.202.211.1)
+  • docs.yourstory.com
+  • education.yourstory.com (146.190.8.92)
+  • entrepreneurhub.yourstory.com (198.202.211.1)
+  • events.yourstory.com (198.202.211.1)
+  • events22-23.yourstory.com (198.202.211.1)
+  • feeds.yourstory.com
+  • forms.yourstory.com (169.150.249.167)
+  • funding-course.yourstory.com
+  • funding-guide.yourstory.com
+  • futureofwork.yourstory.com (104.26.11.230)
+  • futurereadyapps.yourstory.com (20.198.80.99)
+  • gujarati.yourstory.com (104.26.10.230)
+  • helpdesk.yourstory.com (18.211.166.153)
+  • her.yourstory.com (104.26.10.230)
+  • herstory.yourstory.com (104.26.10.230)
+  • hindi.yourstory.com
+  • images.yourstory.com (104.26.11.230)
+  • jobs.yourstory.com (172.67.69.233)
+  • kannada.yourstory.com
+  • live-techsparks.yourstory.com
+  • lnk.nc.yourstory.com (202.162.242.54)
+  • lnk2.nc.yourstory.com (3.6.218.40)
+  • mail.yourstory.com (142.250.183.243)
+  • malayalam.yourstory.com (104.26.11.230)
+  • marathi.yourstory.com (172.67.69.233)
+  • mobilesparks.yourstory.com (104.26.10.230)
+  • mobisparks.yourstory.com (104.26.10.230)
+  • mtamil.yourstory.com (34.120.239.224)
+  • myaccount.yourstory.com (172.67.69.233)
+  • nasscom-10000-startups.yourstory.com (34.202.203.47)
+  • nextjs-prod.yourstory.com (172.67.69.233)
+  • odia.yourstory.com (172.67.69.233)
+  • offer.yourstory.com (172.64.149.213)
+  • productstory.yourstory.com
+  • profiles.yourstory.com
+  • punjabi.yourstory.com (104.26.11.230)
+  • quiz-ctmf.yourstory.com
+  • realtime.yourstory.com
+  • research.yourstory.com
+  • smb.yourstory.com (104.26.11.230)
+  • smbstory.yourstory.com (104.26.10.230)
+  • social.yourstory.com (172.67.69.233)
+  • ssl.yourstory.com (18.136.115.160)
+  • startup-league.yourstory.com (34.149.87.45)
+  • startup-watchlist.yourstory.com (34.149.87.45)
+  • startupleague.yourstory.com (34.149.87.45)
+  • student.yourstory.com (104.26.11.230)
+  • studio.yourstory.com (104.26.11.230)
+  • style-guide.yourstory.com (216.239.36.21)
+  • support.yourstory.com
+  • talk.yourstory.com
+  • tamil.yourstory.com (172.67.69.233)
+  • tech30.yourstory.com (34.217.231.110)
+  • techsparks.yourstory.com (198.202.211.1)
+  • telugu.yourstory.com (104.26.11.230)
+  • testimonial.yourstory.com (216.24.57.251)
+  • tv.yourstory.com
+  • urdu.yourstory.com (172.67.69.233)
+  • userfilescdn.yourstory.com (3.167.212.39)
+  • video.yourstory.com
+  • videobanking.yourstory.com (104.26.10.230)
+  • videos.yourstory.com
+  • visual.yourstory.com (34.210.109.146)
+  • weekender.yourstory.com (104.26.11.230)
+  • ws.yourstory.com
+  • www.awesome-builder.yourstory.com (34.149.87.45)
+  • www.aws.yourstory.com (34.149.87.45)
+  • www.beats.yourstory.com (192.0.78.24)
+  • www.budget.yourstory.com (34.149.87.45)
+  • www.contact.yourstory.com (34.149.87.45)
+  • www.contacts.yourstory.com
+  • www.quiz-ctmf.yourstory.com (34.149.87.45)
+  • www.social.yourstory.com
+  • www.startup-league.yourstory.com (34.149.87.45)
+  • www.startup-watchlist.yourstory.com (34.149.87.45)
+  • www.startupleague.yourstory.com (199.15.163.138)
+  • www.yourstory.com (104.26.11.230)
+  • yesfintech.yourstory.com (34.217.231.110)
+  • ys-events.yourstory.com (198.202.211.1)
+  • ysimages.yourstory.com (172.67.69.233)
+
+======================================================================
+4. WEBSITE METADATA
+======================================================================
+
+Page Title: YourStory | Stories about startups & entrepreneurships
+
+Meta Tags:
+  charset: utf-8
+  viewport: width=device-width, initial-scale=1
+  description: YourStory.com is India's biggest platform dedicated to foster the star...
+  robots: max-image-preview:large
+  og:title: YourStory | Stories about startups & entrepreneurships
+  og:description: YourStory.com is India's biggest platform dedicated to foster the star...
+  og:url: https://yourstory.com
+  og:site_name: YourStory.com
+  og:locale: en_US
+  og:type: website
+  twitter:card: summary
+  twitter:title: YourStory | Stories about startups & entrepreneurships
+  twitter:description: YourStory.com is India's biggest platform dedicated to foster the star...
+
+Links Analysis:
+  Internal Links : 180
+  External Links : 10
+  Social Links   : 4
+
+Social Media Links:
+  • https://www.instagram.com/yourstory_com/
+  • https://www.youtube.com/yourstorytv
+  • https://twitter.com/YourStoryCo
+  • https://www.facebook.com/yourstorycom/
+
+Detected Technologies: Bootstrap, React, Vue.js, WordPress
+
+======================================================================
+5. PUBLICLY ACCESSIBLE RESOURCES
+======================================================================
+
+Website Resources:
+  Images      : 111
+  Scripts     : 156
+  Stylesheets : 5
+  Forms       : 0
+
+Sample Internal Links (first 20):
+  • https://yourstory.com/category/insight
+  • https://yourstory.com/2025/11/how-ankit-agrawal-built-insurancedekho-one-district-at-a-time
+  • https://yourstory.com/2026/01/indias-founders-using-technology-build-long-term
+  • https://yourstory.com/2026/01/meesho-logistics-cheat-code-valmo-powering-value-commerce-growth
+  • https://yourstory.com/smbstory/new-age-beverage-brands-reinventing-indias-chai-coffee-culture
+  • https://yourstory.com/search?page=1&category=Sports
+  • https://yourstory.com/herstory/2025/12/pranavi-urs-becomes-first-indian-woman-to-win-a-pro-golf-title-in-a-mixed-gender-field
+  • https://yourstory.com/search?page=1&category=Announcement
+  • https://yourstory.com/2026/01/india-post-delivery-logistics-chain-jyotiraditya-scindia
+  • https://yourstory.com/companies/neuralgarage
+  • https://yourstory.com/companies/fabrik
+  • https://yourstory.com/search?page=1&category=In%2520Depth
+  • https://yourstory.com/category/ys-interview
+  • https://yourstory.com/herstory/2025/11/india-women-cricket-world-cup-australia
+  • https://yourstory.com/partner-with-us
+  • https://yourstory.com/tamil
+  • https://yourstory.com/series/mavericks-season-3
+  • https://yourstory.com/2021/03/smb-week-changed-indias-media-entertainment-industry
+  • https://yourstory.com/herstory/2025/11/india-women-world-cup-kho-kho-champions
+  • https://yourstory.com/author/Nucleus_AI
+
+Sample External Links (first 15):
+  • https://the-captable.com/2026/01/historically-wealthiest-old-cities-are-its-weakest-online-shoppers
+  • https://yourstory-events-2022-23.webflow.io/pitch-to-us
+  • https://yourstory-events-2022-23.webflow.io/ts-startup-portfolio
+  • https://the-captable.com/author/nikhilpatwardhan
+  • https://the-captable.com/
+  • https://the-captable.com/2026/01/org-chart-payu-india-fintech-anirban-mukherjee
+  • https://the-captable.com/2026/01/aryaags-80-million-round-tests-whether-2026-will-be-agritechs-breakout-year
+  • https://form.jotform.com/241131402067038
+  • https://thebharatproject.co.in/
+  • https://the-captable.com/author/parvathi-benu
+
+======================================================================
+                    END OF REPORT
+======================================================================
+
+Report saved: osint_report_yourstory_com_2026-01-13_21-15-11.txt
+Generated by: OSINT Reconnaissance Tool
+Disclaimer: This information was gathered from publicly available sources.
+            Use responsibly and ethically.

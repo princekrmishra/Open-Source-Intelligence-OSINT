@@ -1,0 +1,255 @@
+
+======================================================================
+                    OSINT RECONNAISSANCE REPORT
+======================================================================
+
+Target Domain  : collegedunia.com
+Report Generated: 2026-01-13 21:00:17
+Tool           : OSINT Reconnaissance Tool v1.0
+
+======================================================================
+                    COLLECTED OSINT SUMMARY
+======================================================================
+
+This report contains comprehensive intelligence gathered from multiple
+public sources including WHOIS databases, DNS records, certificate
+transparency logs, and website analysis.
+
+======================================================================
+1. DOMAIN OWNERSHIP DETAILS (WHOIS)
+======================================================================
+
+Domain Name    : COLLEGEDUNIA.COM
+Registrar      : NameCheap, Inc.
+Organization   : AWS CloudFront (GLOBAL)
+Country        : India
+
+Creation Date  : 2013-03-31
+Expiry Date    : 2031-03-31
+Updated Date   : 2026-01-13
+
+Name Servers:
+  • NS-1330.AWSDNS-38.ORG
+  • NS-1580.AWSDNS-05.CO.UK
+  • NS-349.AWSDNS-43.COM
+  • NS-964.AWSDNS-56.NET
+
+Status: client transfer prohibited
+
+======================================================================
+2. IP ADDRESS & DNS RECORDS
+======================================================================
+
+IPv4 Addresses:
+  • 13.225.103.20
+  • 13.225.103.27
+  • 13.225.103.111
+  • 13.225.103.77
+
+MX Records (Mail Servers):
+  • collegedunia.com	mail exchanger = 1 aspmx.l.google.com.
+  • collegedunia.com	mail exchanger = 10 alt3.aspmx.l.google.com.
+  • collegedunia.com	mail exchanger = 10 alt4.aspmx.l.google.com.
+  • collegedunia.com	mail exchanger = 5 alt1.aspmx.l.google.com.
+  • collegedunia.com	mail exchanger = 5 alt2.aspmx.l.google.com.
+
+NS Records (Name Servers):
+  • ns-1330.awsdns-38.org.
+  • ns-1580.awsdns-05.co.uk.
+  • ns-349.awsdns-43.com.
+  • ns-964.awsdns-56.net.
+
+TXT Records:
+  • collegedunia.com	text = "MS=5A021E5647322E310C81E4F27691F27EEBB9BE1F"
+  • collegedunia.com	text = "admitad-verification: d2a4c381c8"
+  • collegedunia.com	text = "google-site-verification=6AeVUr034emWuJkRCq0dye008D_wkat6nB0ZYL9FDaM"
+  • collegedunia.com	text = "google-site-verification=HZgZy93yeH4zR1YFlmpYRnSq3C0E-ZbHikHkO7eHJUY"
+  • collegedunia.com	text = "google-site-verification=xHlAL9A53Cc5lsCzhomPjg8eyjXYZZUwWn9mJbLVqBk"
+  • collegedunia.com	text = "l.collegedunia.com-verification=M0pSP8t"
+  • collegedunia.com	text = "v=spf1 a include:transmail.net.in include:spf.zoho.com include:transmail.net include:_spf.google.com mx ip4:209.85.220.41 ~all"
+  • collegedunia.com	text = "v=spf1 include:one.zoho.com -all"
+  • collegedunia.com	text = "zoho-verification=zb64358394.zmverify.zoho.com"
+
+Hosting Information:
+  ISP          : Amazon Technologies Inc.
+  Organization : AWS CloudFront (GLOBAL)
+  AS Number    : AS16509 Amazon.com, Inc.
+  Location     : New Delhi, India
+
+======================================================================
+3. EMAILS & SUBDOMAINS (theHarvester-style)
+======================================================================
+
+Emails Discovered (5):
+  • accounts@collegedunia.com
+  • advertising@collegedunia.com
+  • contact@collegedunia.com
+  • name@collegedunia.com
+  • sahil.chalana@collegedunia.com
+
+Subdomains Discovered (85):
+  • afs.collegedunia.com (137.184.15.73)
+  • afscsm.collegedunia.com (35.208.104.195)
+  • appcdstage.collegedunia.com (101.53.139.141)
+  • assets.collegedunia.com (18.173.121.81)
+  • beta2.collegedunia.com (3.168.73.49)
+  • beta4.collegedunia.com (13.227.74.91)
+  • betacms.collegedunia.com (3.110.248.87)
+  • betafreelance.collegedunia.com (101.53.139.53)
+  • betalms.collegedunia.com (3.108.89.228)
+  • betastage.collegedunia.com (101.53.139.141)
+  • bitsat.collegedunia.com (139.59.72.160)
+  • c.collegedunia.com (101.53.139.141)
+  • c1.collegedunia.com (164.52.204.193)
+  • c2.collegedunia.com (164.52.204.193)
+  • c3.collegedunia.com (164.52.204.193)
+  • c4.collegedunia.com (164.52.204.193)
+  • cat.collegedunia.com (139.59.72.160)
+  • catcoaching.collegedunia.com (139.59.72.160)
+  • cdapi.collegedunia.com (15.206.60.29)
+  • cdapitest.collegedunia.com (101.53.139.141)
+  • cdhrmsstage.collegedunia.com (101.53.139.141)
+  • cdnotificationtest.collegedunia.com (101.53.139.141)
+  • chatbottest.collegedunia.com (3.6.22.214)
+  • christ.collegedunia.com (139.59.72.160)
+  • collegedunia.com (108.139.47.105)
+  • comedk.collegedunia.com (139.59.72.160)
+  • connect.collegedunia.com (139.59.72.160)
+  • cuet.collegedunia.com (139.59.72.160)
+  • distill.collegedunia.com (37.60.246.123)
+  • dl.collegedunia.com (151.101.65.195)
+  • exam.collegedunia.com (139.59.72.160)
+  • examdunia-api.collegedunia.com (164.52.204.193)
+  • examdunia-api2.collegedunia.com (101.53.139.141)
+  • examdunia-client.collegedunia.com (164.52.204.193)
+  • examdunia-client2.collegedunia.com (164.52.204.193)
+  • exams.collegedunia.com (13.204.190.76)
+  • explorefacts.collegedunia.com (137.184.15.73)
+  • financehub.collegedunia.com (167.99.158.114)
+  • financeinsights.collegedunia.com (137.184.15.73)
+  • freelance.collegedunia.com (101.53.139.53)
+  • ielts.collegedunia.com (49.12.124.76)
+  • ieltscoaching.collegedunia.com (139.59.72.160)
+  • image-static.collegedunia.com (104.18.26.62)
+  • images.collegedunia.com (3.110.11.55)
+  • insightfulreads.collegedunia.com (137.184.15.73)
+  • insights.collegedunia.com (137.184.15.73)
+  • insurance.collegedunia.com (167.99.158.114)
+  • jeemain.collegedunia.com (139.59.72.160)
+  • knowledgehub.collegedunia.com (137.184.15.73)
+  • l.collegedunia.com (13.204.105.202)
+  • learn.collegedunia.com (139.59.72.160)
+  • lms-zoho.collegedunia.com (164.52.204.193)
+  • lms.collegedunia.com (3.109.31.125)
+  • lmscalling.collegedunia.com (203.92.44.130)
+  • lmscalling2.collegedunia.com
+  • lmscles.collegedunia.com (3.6.113.2)
+  • lmsstage1.collegedunia.com (101.53.139.141)
+  • lp.collegedunia.com (139.59.72.160)
+  • lp1.collegedunia.com (139.59.72.160)
+  • lp2.collegedunia.com (139.59.72.160)
+  • lp5.collegedunia.com (13.202.53.222)
+  • lp6.collegedunia.com (13.202.53.222)
+  • lptest.collegedunia.com (13.202.53.222)
+  • nchmct.collegedunia.com (139.59.72.160)
+  • neet.collegedunia.com (139.59.72.160)
+  • nest-stage.collegedunia.com (101.53.139.141)
+  • notify.collegedunia.com
+  • online-mba.collegedunia.com (139.59.72.160)
+  • qacmsstage.collegedunia.com (101.53.139.141)
+  • s1.collegedunia.com (101.53.139.141)
+  • s2.collegedunia.com (164.52.204.193)
+  • s3.collegedunia.com (164.52.204.193)
+  • s4.collegedunia.com (164.52.204.193)
+  • s5.collegedunia.com
+  • social.collegedunia.com (64.227.152.108)
+  • stagefreelance.collegedunia.com (101.53.139.141)
+  • stanzaliving.collegedunia.com (139.59.72.160)
+  • staticstage.collegedunia.com (104.18.27.62)
+  • t.collegedunia.com (139.59.72.160)
+  • testseries.collegedunia.com (52.66.186.11)
+  • track1.collegedunia.com (139.59.14.111)
+  • trending.collegedunia.com (167.99.158.114)
+  • viteee.collegedunia.com (139.59.72.160)
+  • www.collegedunia.com (13.234.70.197)
+  • www.exams.collegedunia.com (3.108.15.193)
+
+======================================================================
+4. WEBSITE METADATA
+======================================================================
+
+Page Title: Collegedunia: Top Colleges, Universities & Institutes in India | Admission, Fees, Rankings of Top Management, Engineering, Medical Colleges
+
+Meta Tags:
+  charset: utf-8
+  viewport: width=device-width, initial-scale=1,minimum-scale=1.0, maximum-scale=2...
+  description: Get Detailed Information on Top Colleges in India and Admission News. ...
+  og:title: Top Colleges and Universities in India
+  og:description: Get Latest Updates of Colleges and Entrance Exams in India
+  og:url: https://collegedunia.com/
+  og:type: website
+  og:image: https://image-static.collegedunia.com/public/asset/img/og_images/1.jpg
+  robots: max-image-preview:large
+  title: Collegedunia: Top Colleges, Universities & Institutes in India | Admis...
+  next-head-count: 19
+
+Links Analysis:
+  Internal Links : 338
+  External Links : 4
+  Social Links   : 5
+
+Social Media Links:
+  • https://www.youtube.com/channel/UClPHFJPqR5mNDy_-pxDCVnA/videos
+  • https://www.linkedin.com/company/3860037
+  • https://www.facebook.com/collegedunia
+  • https://www.instagram.com/collegedunia/
+  • https://www.twitter.com/college_dunia
+
+Detected Technologies: Vue.js, Google Analytics, Cloudflare
+
+======================================================================
+5. PUBLICLY ACCESSIBLE RESOURCES
+======================================================================
+
+Website Resources:
+  Images      : 91
+  Scripts     : 70
+  Stylesheets : 0
+  Forms       : 1
+
+Sample Internal Links (first 20):
+  • https://collegedunia.com/courses/bachelor-of-arts-ba
+  • https://collegedunia.com/courses/phd/phd-admission-2025
+  • https://collegedunia.com/exams/cbse-class-xii/physics
+  • https://collegedunia.com/exams/btech
+  • https://collegedunia.com/career
+  • https://collegedunia.com/germany/article/study-in-germany-top-universities-free-study-scholarships-job-opportunities
+  • https://collegedunia.com/mumbai-colleges
+  • https://collegedunia.com/singapore/article/statement-of-purpose-for-singapore
+  • https://collegedunia.com/sweden
+  • https://collegedunia.com/university/54797-amity-university-noida
+  • https://collegedunia.com/nagpur-colleges
+  • https://collegedunia.com/education-loan
+  • https://collegedunia.com/exams/ncert-chapterwise-solutions-for-class-12-physics-articleid-4091
+  • https://collegedunia.com/italy-universities
+  • https://collegedunia.com/
+  • https://collegedunia.com/exams/cbse-class-xii/syllabus
+  • https://collegedunia.com/exams/cbse-x
+  • https://collegedunia.com/canada/article/study-and-work-in-canada-sin-on-and-offcampus-jobs-internships
+  • https://collegedunia.com/college-predictor
+  • https://collegedunia.com/courses/bba
+
+Sample External Links (first 15):
+  • https://play.google.com/store/apps/details?id=com.collegedunia&referrer=utm_source%3DDesktop%26utm_medium%3DFooter%26utm_term%3Dgoogle-play-store%26utm_content%3Dheader-click%26utm_campaign%3Ddownload
+  • https://zoutons.com/top-coupons?utm_source=CD&utm_medium=header
+  • https://cdquestions.com/exams/questions
+  • https://itunes.apple.com/us/app/collegedunia/id1366265528?ls=1&mt=8
+
+======================================================================
+                    END OF REPORT
+======================================================================
+
+Report saved: osint_report_collegedunia_com_2026-01-13_21-00-17.txt
+Generated by: OSINT Reconnaissance Tool
+Disclaimer: This information was gathered from publicly available sources.
+            Use responsibly and ethically.

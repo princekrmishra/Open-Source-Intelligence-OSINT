@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Report - collegedunia.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #f59e0b;
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #f59e0b;
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #a855f7;
+            font-size: 1.2em;
+        }
+        
+        .header .domain {
+            font-size: 1.8em;
+            color: #22c55e;
+            margin-top: 15px;
+            padding: 10px 30px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            border-radius: 25px;
+            display: inline-block;
+        }
+        
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-info span {
+            color: #a1a1aa;
+            font-size: 0.9em;
+        }
+        
+        .section {
+            background: linear-gradient(135deg, #141414 0%, #0d0d0d 100%);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid #27272a;
+        }
+        
+        .section-header {
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #27272a;
+        }
+        
+        .section-header.whois { 
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), transparent); 
+            border-left: 4px solid #a855f7;
+        }
+        .section-header.dns { 
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), transparent); 
+            border-left: 4px solid #22c55e;
+        }
+        .section-header.harvester { 
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), transparent); 
+            border-left: 4px solid #f59e0b;
+        }
+        .section-header.metadata { 
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), transparent); 
+            border-left: 4px solid #a855f7;
+        }
+        .section-header.resources { 
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), transparent); 
+            border-left: 4px solid #22c55e;
+        }
+        
+        .section-icon {
+            font-size: 1.8em;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .section-content {
+            padding: 25px;
+            background: #0a0a0a;
+        }
+        
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .data-item {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 3px solid #f59e0b;
+        }
+        
+        .data-item.highlight {
+            border-left-color: #22c55e;
+        }
+        
+        .data-label {
+            color: #a1a1aa;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        
+        .data-value {
+            color: #ffffff;
+            font-size: 1em;
+            word-break: break-word;
+        }
+        
+        .list-section {
+            margin-top: 20px;
+        }
+        
+        .list-title {
+            color: #f59e0b;
+            font-size: 1em;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        .item-list {
+            list-style: none;
+        }
+        
+        .item-list li {
+            padding: 8px 15px;
+            margin: 5px 0;
+            background: #1a1a1a;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            transition: background 0.2s;
+            color: #e4e4e7;
+        }
+        
+        .item-list li:hover {
+            background: #262626;
+        }
+        
+        .item-list li::before {
+            content: "›";
+            color: #22c55e;
+            margin-right: 10px;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            margin: 3px;
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid #a855f7;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #a855f7;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            border: 1px solid #27272a;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #22c55e;
+        }
+        
+        .stat-label {
+            color: #a1a1aa;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+        
+        .link-item {
+            display: block;
+            padding: 8px 15px;
+            margin: 5px 0;
+            background: #1a1a1a;
+            border-radius: 5px;
+            color: #f59e0b;
+            text-decoration: none;
+            font-size: 0.85em;
+            word-break: break-all;
+            transition: background 0.2s;
+        }
+        
+        .link-item:hover {
+            background: #262626;
+        }
+        
+        .link-item.external {
+            color: #a855f7;
+        }
+        
+        .link-item.social {
+            color: #a855f7;
+        }
+        
+        .email-item {
+            color: #22c55e;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #71717a;
+            font-size: 0.9em;
+            margin-top: 20px;
+            border-top: 1px solid #27272a;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            margin-left: 10px;
+        }
+        
+        .badge-count {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid #22c55e;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔍 OSINT Reconnaissance Report</h1>
+            <p class="subtitle">Comprehensive Domain Intelligence</p>
+            <div class="domain">collegedunia.com</div>
+            <div class="meta-info">
+                <span>📅 Generated: 2026-01-13 21:00:17</span>
+                <span>🛠️ OSINT Recon Tool v1.0</span>
+            </div>
+        </div>
+        
+        <!-- 1. WHOIS Section -->
+        <div class="section">
+            <div class="section-header whois">
+                <span class="section-icon">📋</span>
+                <span class="section-title">WHOIS collegedunia.com</span>
+            </div>
+            <div class="section-content">
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-label">Domain Name</div>
+                        <div class="data-value">COLLEGEDUNIA.COM</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Registrar</div>
+                        <div class="data-value">NameCheap, Inc.</div>
+                    </div>
+                    <div class="data-item highlight">
+                        <div class="data-label">Creation Date</div>
+                        <div class="data-value">2013-03-31</div>
+                    </div>
+                    <div class="data-item highlight">
+                        <div class="data-label">Expiry Date</div>
+                        <div class="data-value">2031-03-31</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Organization</div>
+                        <div class="data-value">AWS CloudFront (GLOBAL)</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Country</div>
+                        <div class="data-value">India</div>
+                    </div>
+                </div>
+                
+                <div class="list-section">
+                    <div class="list-title">Name Servers</div>
+                    <ul class="item-list">
+                                <li>NS-1330.AWSDNS-38.ORG</li>
+                        <li>NS-1580.AWSDNS-05.CO.UK</li>
+                        <li>NS-349.AWSDNS-43.COM</li>
+                        <li>NS-964.AWSDNS-56.NET</li>
+                    </ul>
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- 2. DNS Section -->
+        <div class="section">
+            <div class="section-header dns">
+                <span class="section-icon">🌐</span>
+                <span class="section-title">NSLookup collegedunia.com</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="list-section">
+                    <div class="list-title">IPv4 Addresses</div>
+                    <ul class="item-list">
+                            <li>13.225.103.20</li>
+                        <li>13.225.103.27</li>
+                        <li>13.225.103.111</li>
+                        <li>13.225.103.77</li>
+                    </ul>
+                </div>
+    
+                <div class="list-section">
+                    <div class="list-title">MX Records (Mail Servers)</div>
+                    <ul class="item-list">
+                                <li>collegedunia.com	mail exchanger = 1 aspmx.l.google.com.</li>
+                        <li>collegedunia.com	mail exchanger = 10 alt3.aspmx.l.google.com.</li>
+                        <li>collegedunia.com	mail exchanger = 10 alt4.aspmx.l.google.com.</li>
+                        <li>collegedunia.com	mail exchanger = 5 alt1.aspmx.l.google.com.</li>
+                        <li>collegedunia.com	mail exchanger = 5 alt2.aspmx.l.google.com.</li>
+                    </ul>
+                </div>
+        
+                <div class="list-section">
+                    <div class="list-title">NS Records</div>
+                    <ul class="item-list">
+                                <li>ns-1330.awsdns-38.org.</li>
+                        <li>ns-1580.awsdns-05.co.uk.</li>
+                        <li>ns-349.awsdns-43.com.</li>
+                        <li>ns-964.awsdns-56.net.</li>
+                    </ul>
+                </div>
+        
+                <div class="list-section">
+                    <div class="list-title">Hosting Information</div>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <div class="data-label">ISP</div>
+                            <div class="data-value">Amazon Technologies Inc.</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Organization</div>
+                            <div class="data-value">AWS CloudFront (GLOBAL)</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">AS Number</div>
+                            <div class="data-value">AS16509 Amazon.com, Inc.</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Location</div>
+                            <div class="data-value">New Delhi, India</div>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- 3. Harvester Section -->
+        <div class="section">
+            <div class="section-header harvester">
+                <span class="section-icon">🔎</span>
+                <span class="section-title">theHarvester collegedunia.com</span>
+    
+                <span class="badge badge-count">85 subdomains</span>
+                <span class="badge badge-count">5 emails</span>
+                <span class="badge badge-count">82 hosts</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="list-section">
+                    <div class="list-title">📧 Email Addresses</div>
+    <ul class="item-list">
+                        <li class="email-item">accounts@collegedunia.com</li>
+                        <li class="email-item">advertising@collegedunia.com</li>
+                        <li class="email-item">contact@collegedunia.com</li>
+                        <li class="email-item">name@collegedunia.com</li>
+                        <li class="email-item">sahil.chalana@collegedunia.com</li>
+                    </ul>
+
+                </div>
+                <div class="list-section">
+                    <div class="list-title">🌍 Subdomains</div>
+                    <ul class="item-list">
+                            <li>afs.collegedunia.com <span style="color: #6b7280;">(137.184.15.73)</span></li>
+                        <li>afscsm.collegedunia.com <span style="color: #6b7280;">(35.208.104.195)</span></li>
+                        <li>appcdstage.collegedunia.com <span style="color: #6b7280;">(101.53.139.141)</span></li>
+                        <li>assets.collegedunia.com <span style="color: #6b7280;">(18.173.121.81)</span></li>
+                        <li>beta2.collegedunia.com <span style="color: #6b7280;">(3.168.73.49)</span></li>
+                        <li>beta4.collegedunia.com <span style="color: #6b7280;">(13.227.74.91)</span></li>
+                        <li>betacms.collegedunia.com <span style="color: #6b7280;">(3.110.248.87)</span></li>
+                        <li>betafreelance.collegedunia.com <span style="color: #6b7280;">(101.53.139.53)</span></li>
+                        <li>betalms.collegedunia.com <span style="color: #6b7280;">(3.108.89.228)</span></li>
+                        <li>betastage.collegedunia.com <span style="color: #6b7280;">(101.53.139.141)</span></li>
+                        <li>bitsat.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>c.collegedunia.com <span style="color: #6b7280;">(101.53.139.141)</span></li>
+                        <li>c1.collegedunia.com <span style="color: #6b7280;">(164.52.204.193)</span></li>
+                        <li>c2.collegedunia.com <span style="color: #6b7280;">(164.52.204.193)</span></li>
+                        <li>c3.collegedunia.com <span style="color: #6b7280;">(164.52.204.193)</span></li>
+                        <li>c4.collegedunia.com <span style="color: #6b7280;">(164.52.204.193)</span></li>
+                        <li>cat.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>catcoaching.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>cdapi.collegedunia.com <span style="color: #6b7280;">(15.206.60.29)</span></li>
+                        <li>cdapitest.collegedunia.com <span style="color: #6b7280;">(101.53.139.141)</span></li>
+                        <li>cdhrmsstage.collegedunia.com <span style="color: #6b7280;">(101.53.139.141)</span></li>
+                        <li>cdnotificationtest.collegedunia.com <span style="color: #6b7280;">(101.53.139.141)</span></li>
+                        <li>chatbottest.collegedunia.com <span style="color: #6b7280;">(3.6.22.214)</span></li>
+                        <li>christ.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>collegedunia.com <span style="color: #6b7280;">(108.139.47.105)</span></li>
+                        <li>comedk.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>connect.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>cuet.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>distill.collegedunia.com <span style="color: #6b7280;">(37.60.246.123)</span></li>
+                        <li>dl.collegedunia.com <span style="color: #6b7280;">(151.101.65.195)</span></li>
+                        <li>exam.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>examdunia-api.collegedunia.com <span style="color: #6b7280;">(164.52.204.193)</span></li>
+                        <li>examdunia-api2.collegedunia.com <span style="color: #6b7280;">(101.53.139.141)</span></li>
+                        <li>examdunia-client.collegedunia.com <span style="color: #6b7280;">(164.52.204.193)</span></li>
+                        <li>examdunia-client2.collegedunia.com <span style="color: #6b7280;">(164.52.204.193)</span></li>
+                        <li>exams.collegedunia.com <span style="color: #6b7280;">(13.204.190.76)</span></li>
+                        <li>explorefacts.collegedunia.com <span style="color: #6b7280;">(137.184.15.73)</span></li>
+                        <li>financehub.collegedunia.com <span style="color: #6b7280;">(167.99.158.114)</span></li>
+                        <li>financeinsights.collegedunia.com <span style="color: #6b7280;">(137.184.15.73)</span></li>
+                        <li>freelance.collegedunia.com <span style="color: #6b7280;">(101.53.139.53)</span></li>
+                        <li>ielts.collegedunia.com <span style="color: #6b7280;">(49.12.124.76)</span></li>
+                        <li>ieltscoaching.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>image-static.collegedunia.com <span style="color: #6b7280;">(104.18.26.62)</span></li>
+                        <li>images.collegedunia.com <span style="color: #6b7280;">(3.110.11.55)</span></li>
+                        <li>insightfulreads.collegedunia.com <span style="color: #6b7280;">(137.184.15.73)</span></li>
+                        <li>insights.collegedunia.com <span style="color: #6b7280;">(137.184.15.73)</span></li>
+                        <li>insurance.collegedunia.com <span style="color: #6b7280;">(167.99.158.114)</span></li>
+                        <li>jeemain.collegedunia.com <span style="color: #6b7280;">(139.59.72.160)</span></li>
+                        <li>knowledgehub.collegedunia.com <span style="color: #6b7280;">(137.184.15.73)</span></li>
+                        <li>l.collegedunia.com <span style="color: #6b7280;">(13.204.105.202)</span></li>
+                        <li style="color: #fbbf24;">... and 35 more</li>
+                    </ul>
+                </div>
+    
+                <div class="list-section">
+                    <div class="list-title">🖥️ Hosts (Subdomain → IP Mappings) <span class="badge badge-count">82 resolved</span></div>
+                    <ul class="item-list">
+                                <li><span style="color: #f59e0b;">afs.collegedunia.com</span> → <span style="color: #22c55e;">137.184.15.73</span></li>
+                        <li><span style="color: #f59e0b;">afscsm.collegedunia.com</span> → <span style="color: #22c55e;">35.208.104.195</span></li>
+                        <li><span style="color: #f59e0b;">appcdstage.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">assets.collegedunia.com</span> → <span style="color: #22c55e;">18.173.121.81</span></li>
+                        <li><span style="color: #f59e0b;">beta2.collegedunia.com</span> → <span style="color: #22c55e;">3.168.73.49</span></li>
+                        <li><span style="color: #f59e0b;">beta4.collegedunia.com</span> → <span style="color: #22c55e;">13.227.74.91</span></li>
+                        <li><span style="color: #f59e0b;">betacms.collegedunia.com</span> → <span style="color: #22c55e;">3.110.248.87</span></li>
+                        <li><span style="color: #f59e0b;">betafreelance.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.53</span></li>
+                        <li><span style="color: #f59e0b;">betalms.collegedunia.com</span> → <span style="color: #22c55e;">3.108.89.228</span></li>
+                        <li><span style="color: #f59e0b;">betastage.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">bitsat.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">c.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">c1.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">c2.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">c3.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">c4.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">cat.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">catcoaching.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">cdapi.collegedunia.com</span> → <span style="color: #22c55e;">15.206.60.29</span></li>
+                        <li><span style="color: #f59e0b;">cdapitest.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">cdhrmsstage.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">cdnotificationtest.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">chatbottest.collegedunia.com</span> → <span style="color: #22c55e;">3.6.22.214</span></li>
+                        <li><span style="color: #f59e0b;">christ.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">collegedunia.com</span> → <span style="color: #22c55e;">108.139.47.105</span></li>
+                        <li><span style="color: #f59e0b;">comedk.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">connect.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">cuet.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">distill.collegedunia.com</span> → <span style="color: #22c55e;">37.60.246.123</span></li>
+                        <li><span style="color: #f59e0b;">dl.collegedunia.com</span> → <span style="color: #22c55e;">151.101.65.195</span></li>
+                        <li><span style="color: #f59e0b;">exam.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">examdunia-api.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">examdunia-api2.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">examdunia-client.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">examdunia-client2.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">exams.collegedunia.com</span> → <span style="color: #22c55e;">13.204.190.76</span></li>
+                        <li><span style="color: #f59e0b;">explorefacts.collegedunia.com</span> → <span style="color: #22c55e;">137.184.15.73</span></li>
+                        <li><span style="color: #f59e0b;">financehub.collegedunia.com</span> → <span style="color: #22c55e;">167.99.158.114</span></li>
+                        <li><span style="color: #f59e0b;">financeinsights.collegedunia.com</span> → <span style="color: #22c55e;">137.184.15.73</span></li>
+                        <li><span style="color: #f59e0b;">freelance.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.53</span></li>
+                        <li><span style="color: #f59e0b;">ielts.collegedunia.com</span> → <span style="color: #22c55e;">49.12.124.76</span></li>
+                        <li><span style="color: #f59e0b;">ieltscoaching.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">image-static.collegedunia.com</span> → <span style="color: #22c55e;">104.18.26.62</span></li>
+                        <li><span style="color: #f59e0b;">images.collegedunia.com</span> → <span style="color: #22c55e;">3.110.11.55</span></li>
+                        <li><span style="color: #f59e0b;">insightfulreads.collegedunia.com</span> → <span style="color: #22c55e;">137.184.15.73</span></li>
+                        <li><span style="color: #f59e0b;">insights.collegedunia.com</span> → <span style="color: #22c55e;">137.184.15.73</span></li>
+                        <li><span style="color: #f59e0b;">insurance.collegedunia.com</span> → <span style="color: #22c55e;">167.99.158.114</span></li>
+                        <li><span style="color: #f59e0b;">jeemain.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">knowledgehub.collegedunia.com</span> → <span style="color: #22c55e;">137.184.15.73</span></li>
+                        <li><span style="color: #f59e0b;">l.collegedunia.com</span> → <span style="color: #22c55e;">13.204.105.202</span></li>
+                        <li><span style="color: #f59e0b;">learn.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">lms-zoho.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">lms.collegedunia.com</span> → <span style="color: #22c55e;">3.109.31.125</span></li>
+                        <li><span style="color: #f59e0b;">lmscalling.collegedunia.com</span> → <span style="color: #22c55e;">203.92.44.130</span></li>
+                        <li><span style="color: #f59e0b;">lmscles.collegedunia.com</span> → <span style="color: #22c55e;">3.6.113.2</span></li>
+                        <li><span style="color: #f59e0b;">lmsstage1.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">lp.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">lp1.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">lp2.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">lp5.collegedunia.com</span> → <span style="color: #22c55e;">13.202.53.222</span></li>
+                        <li><span style="color: #f59e0b;">lp6.collegedunia.com</span> → <span style="color: #22c55e;">13.202.53.222</span></li>
+                        <li><span style="color: #f59e0b;">lptest.collegedunia.com</span> → <span style="color: #22c55e;">13.202.53.222</span></li>
+                        <li><span style="color: #f59e0b;">nchmct.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">neet.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">nest-stage.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">online-mba.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">qacmsstage.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">s1.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">s2.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">s3.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">s4.collegedunia.com</span> → <span style="color: #22c55e;">164.52.204.193</span></li>
+                        <li><span style="color: #f59e0b;">social.collegedunia.com</span> → <span style="color: #22c55e;">64.227.152.108</span></li>
+                        <li><span style="color: #f59e0b;">stagefreelance.collegedunia.com</span> → <span style="color: #22c55e;">101.53.139.141</span></li>
+                        <li><span style="color: #f59e0b;">stanzaliving.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">staticstage.collegedunia.com</span> → <span style="color: #22c55e;">104.18.27.62</span></li>
+                        <li><span style="color: #f59e0b;">t.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">testseries.collegedunia.com</span> → <span style="color: #22c55e;">52.66.186.11</span></li>
+                        <li><span style="color: #f59e0b;">track1.collegedunia.com</span> → <span style="color: #22c55e;">139.59.14.111</span></li>
+                        <li><span style="color: #f59e0b;">trending.collegedunia.com</span> → <span style="color: #22c55e;">167.99.158.114</span></li>
+                        <li><span style="color: #f59e0b;">viteee.collegedunia.com</span> → <span style="color: #22c55e;">139.59.72.160</span></li>
+                        <li><span style="color: #f59e0b;">www.collegedunia.com</span> → <span style="color: #22c55e;">13.234.70.197</span></li>
+                        <li><span style="color: #f59e0b;">www.exams.collegedunia.com</span> → <span style="color: #22c55e;">3.108.15.193</span></li>
+                    </ul>
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- 4. Metadata Section -->
+        <div class="section">
+            <div class="section-header metadata">
+                <span class="section-icon">📄</span>
+                <span class="section-title">Website Metadata</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="data-item" style="margin-bottom: 20px;">
+                    <div class="data-label">Page Title</div>
+                    <div class="data-value" style="font-size: 1.2em;">Collegedunia: Top Colleges, Universities & Institutes in India | Admission, Fees, Rankings of Top Management, Engineering, Medical Colleges</div>
+                </div>
+    
+                <div class="list-section">
+                    <div class="list-title">Meta Tags</div>
+                    <div class="data-grid">
+        
+                        <div class="data-item">
+                            <div class="data-label">charset</div>
+                            <div class="data-value">utf-8</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">viewport</div>
+                            <div class="data-value">width=device-width, initial-scale=1,minimum-scale=1.0, maximum-scale=2.0, user-scalable=yes, shrink-...</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">description</div>
+                            <div class="data-value">Get Detailed Information on Top Colleges in India and Admission News. Get Alerts for Result, Cutoff ...</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:title</div>
+                            <div class="data-value">Top Colleges and Universities in India</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:description</div>
+                            <div class="data-value">Get Latest Updates of Colleges and Entrance Exams in India</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:url</div>
+                            <div class="data-value">https://collegedunia.com/</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:type</div>
+                            <div class="data-value">website</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:image</div>
+                            <div class="data-value">https://image-static.collegedunia.com/public/asset/img/og_images/1.jpg</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">robots</div>
+                            <div class="data-value">max-image-preview:large</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">title</div>
+                            <div class="data-value">Collegedunia: Top Colleges, Universities & Institutes in India | Admission, Fees, Rankings of Top Ma...</div>
+                        </div>
+            
+                    </div>
+                </div>
+        
+                <div class="list-section">
+                    <div class="list-title">🔧 Detected Technologies</div>
+                    <div>
+                                <span class="tag">Vue.js</span>
+                        <span class="tag">Google Analytics</span>
+                        <span class="tag">Cloudflare</span>
+
+                    </div>
+                </div>
+        
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">338</div>
+                        <div class="stat-label">Internal Links</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">External Links</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Social Links</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">91</div>
+                        <div class="stat-label">Images</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 5. Resources Section -->
+        <div class="section">
+            <div class="section-header resources">
+                <span class="section-icon">🔗</span>
+                <span class="section-title">Publicly Accessible Resources</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="list-section">
+                    <div class="list-title">Social Media Links</div>
+                            <a href="https://www.youtube.com/channel/UClPHFJPqR5mNDy_-pxDCVnA/videos" target="_blank" class="link-item social">https://www.youtube.com/channel/UClPHFJPqR5mNDy_-pxDCVnA/videos</a>
+                    <a href="https://www.linkedin.com/company/3860037" target="_blank" class="link-item social">https://www.linkedin.com/company/3860037</a>
+                    <a href="https://www.facebook.com/collegedunia" target="_blank" class="link-item social">https://www.facebook.com/collegedunia</a>
+                    <a href="https://www.instagram.com/collegedunia/" target="_blank" class="link-item social">https://www.instagram.com/collegedunia/</a>
+                    <a href="https://www.twitter.com/college_dunia" target="_blank" class="link-item social">https://www.twitter.com/college_dunia</a>
+                </div>
+
+                <div class="list-section">
+                    <div class="list-title">Internal Links (Sample)</div>
+                            <a href="https://collegedunia.com/courses/bachelor-of-arts-ba" target="_blank" class="link-item">https://collegedunia.com/courses/bachelor-of-arts-ba</a>
+                    <a href="https://collegedunia.com/courses/phd/phd-admission-2025" target="_blank" class="link-item">https://collegedunia.com/courses/phd/phd-admission-2025</a>
+                    <a href="https://collegedunia.com/exams/cbse-class-xii/physics" target="_blank" class="link-item">https://collegedunia.com/exams/cbse-class-xii/physics</a>
+                    <a href="https://collegedunia.com/exams/btech" target="_blank" class="link-item">https://collegedunia.com/exams/btech</a>
+                    <a href="https://collegedunia.com/career" target="_blank" class="link-item">https://collegedunia.com/career</a>
+                    <a href="https://collegedunia.com/germany/article/study-in-germany-top-universities-free-study-scholarships-job-opportunities" target="_blank" class="link-item">https://collegedunia.com/germany/article/study-in-germany-top-universities-free-study-scholarships-job-opportunities</a>
+                    <a href="https://collegedunia.com/mumbai-colleges" target="_blank" class="link-item">https://collegedunia.com/mumbai-colleges</a>
+                    <a href="https://collegedunia.com/singapore/article/statement-of-purpose-for-singapore" target="_blank" class="link-item">https://collegedunia.com/singapore/article/statement-of-purpose-for-singapore</a>
+                    <a href="https://collegedunia.com/sweden" target="_blank" class="link-item">https://collegedunia.com/sweden</a>
+                    <a href="https://collegedunia.com/university/54797-amity-university-noida" target="_blank" class="link-item">https://collegedunia.com/university/54797-amity-university-noida</a>
+                    <a href="https://collegedunia.com/nagpur-colleges" target="_blank" class="link-item">https://collegedunia.com/nagpur-colleges</a>
+                    <a href="https://collegedunia.com/education-loan" target="_blank" class="link-item">https://collegedunia.com/education-loan</a>
+                    <a href="https://collegedunia.com/exams/ncert-chapterwise-solutions-for-class-12-physics-articleid-4091" target="_blank" class="link-item">https://collegedunia.com/exams/ncert-chapterwise-solutions-for-class-12-physics-articleid-4091</a>
+                    <a href="https://collegedunia.com/italy-universities" target="_blank" class="link-item">https://collegedunia.com/italy-universities</a>
+                    <a href="https://collegedunia.com/" target="_blank" class="link-item">https://collegedunia.com/</a>
+                    <p style="color: #9ca3af; padding: 10px;">... and 323 more</p>
+                </div>
+
+                <div class="list-section">
+                    <div class="list-title">External Links (Sample)</div>
+                            <a href="https://play.google.com/store/apps/details?id=com.collegedunia&referrer=utm_source%3DDesktop%26utm_medium%3DFooter%26utm_term%3Dgoogle-play-store%26utm_content%3Dheader-click%26utm_campaign%3Ddownload" target="_blank" class="link-item external">https://play.google.com/store/apps/details?id=com.collegedunia&referrer=utm_source%3DDesktop%26utm_medium%3DFooter%26utm_term%3Dgoogle-play-store%26utm_content%3Dheader-click%26utm_campaign%3Ddownload</a>
+                    <a href="https://zoutons.com/top-coupons?utm_source=CD&utm_medium=header" target="_blank" class="link-item external">https://zoutons.com/top-coupons?utm_source=CD&utm_medium=header</a>
+                    <a href="https://cdquestions.com/exams/questions" target="_blank" class="link-item external">https://cdquestions.com/exams/questions</a>
+                    <a href="https://itunes.apple.com/us/app/collegedunia/id1366265528?ls=1&mt=8" target="_blank" class="link-item external">https://itunes.apple.com/us/app/collegedunia/id1366265528?ls=1&mt=8</a>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Generated by OSINT Reconnaissance Tool</p>
+            <p style="margin-top: 10px;">⚠️ This information was gathered from publicly available sources. Use responsibly and ethically.</p>
+        </div>
+    </div>
+</body>
+</html>

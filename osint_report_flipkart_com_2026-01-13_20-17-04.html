@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Report - flipkart.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #f59e0b;
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #f59e0b;
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #a855f7;
+            font-size: 1.2em;
+        }
+        
+        .header .domain {
+            font-size: 1.8em;
+            color: #22c55e;
+            margin-top: 15px;
+            padding: 10px 30px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            border-radius: 25px;
+            display: inline-block;
+        }
+        
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-info span {
+            color: #a1a1aa;
+            font-size: 0.9em;
+        }
+        
+        .section {
+            background: linear-gradient(135deg, #141414 0%, #0d0d0d 100%);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid #27272a;
+        }
+        
+        .section-header {
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #27272a;
+        }
+        
+        .section-header.whois { 
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), transparent); 
+            border-left: 4px solid #a855f7;
+        }
+        .section-header.dns { 
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), transparent); 
+            border-left: 4px solid #22c55e;
+        }
+        .section-header.harvester { 
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), transparent); 
+            border-left: 4px solid #f59e0b;
+        }
+        .section-header.metadata { 
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), transparent); 
+            border-left: 4px solid #a855f7;
+        }
+        .section-header.resources { 
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), transparent); 
+            border-left: 4px solid #22c55e;
+        }
+        
+        .section-icon {
+            font-size: 1.8em;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .section-content {
+            padding: 25px;
+            background: #0a0a0a;
+        }
+        
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .data-item {
+            background: #1a1a1a;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 3px solid #f59e0b;
+        }
+        
+        .data-item.highlight {
+            border-left-color: #22c55e;
+        }
+        
+        .data-label {
+            color: #a1a1aa;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        
+        .data-value {
+            color: #ffffff;
+            font-size: 1em;
+            word-break: break-word;
+        }
+        
+        .list-section {
+            margin-top: 20px;
+        }
+        
+        .list-title {
+            color: #f59e0b;
+            font-size: 1em;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        .item-list {
+            list-style: none;
+        }
+        
+        .item-list li {
+            padding: 8px 15px;
+            margin: 5px 0;
+            background: #1a1a1a;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            transition: background 0.2s;
+            color: #e4e4e7;
+        }
+        
+        .item-list li:hover {
+            background: #262626;
+        }
+        
+        .item-list li::before {
+            content: "›";
+            color: #22c55e;
+            margin-right: 10px;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            margin: 3px;
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid #a855f7;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #a855f7;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            border: 1px solid #27272a;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #22c55e;
+        }
+        
+        .stat-label {
+            color: #a1a1aa;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+        
+        .link-item {
+            display: block;
+            padding: 8px 15px;
+            margin: 5px 0;
+            background: #1a1a1a;
+            border-radius: 5px;
+            color: #f59e0b;
+            text-decoration: none;
+            font-size: 0.85em;
+            word-break: break-all;
+            transition: background 0.2s;
+        }
+        
+        .link-item:hover {
+            background: #262626;
+        }
+        
+        .link-item.external {
+            color: #a855f7;
+        }
+        
+        .link-item.social {
+            color: #a855f7;
+        }
+        
+        .email-item {
+            color: #22c55e;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #71717a;
+            font-size: 0.9em;
+            margin-top: 20px;
+            border-top: 1px solid #27272a;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            margin-left: 10px;
+        }
+        
+        .badge-count {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid #22c55e;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔍 OSINT Reconnaissance Report</h1>
+            <p class="subtitle">Comprehensive Domain Intelligence</p>
+            <div class="domain">flipkart.com</div>
+            <div class="meta-info">
+                <span>📅 Generated: 2026-01-13 20:17:04</span>
+                <span>🛠️ OSINT Recon Tool v1.0</span>
+            </div>
+        </div>
+        
+        <!-- 1. WHOIS Section -->
+        <div class="section">
+            <div class="section-header whois">
+                <span class="section-icon">📋</span>
+                <span class="section-title">WHOIS flipkart.com</span>
+            </div>
+            <div class="section-content">
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-label">Domain Name</div>
+                        <div class="data-value">FLIPKART.COM</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Registrar</div>
+                        <div class="data-value">GoDaddy.com, LLC</div>
+                    </div>
+                    <div class="data-item highlight">
+                        <div class="data-label">Creation Date</div>
+                        <div class="data-value">2007-06-03</div>
+                    </div>
+                    <div class="data-item highlight">
+                        <div class="data-label">Expiry Date</div>
+                        <div class="data-value">2026-06-03</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Organization</div>
+                        <div class="data-value">Domains By Proxy, LLC</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-label">Country</div>
+                        <div class="data-value">US</div>
+                    </div>
+                </div>
+                
+                <div class="list-section">
+                    <div class="list-title">Name Servers</div>
+                    <ul class="item-list">
+                                <li>SDNS14.ULTRADNS.BIZ</li>
+                        <li>SDNS14.ULTRADNS.COM</li>
+                        <li>SDNS14.ULTRADNS.NET</li>
+                        <li>SDNS14.ULTRADNS.ORG</li>
+                    </ul>
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- 2. DNS Section -->
+        <div class="section">
+            <div class="section-header dns">
+                <span class="section-icon">🌐</span>
+                <span class="section-title">NSLookup flipkart.com</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="list-section">
+                    <div class="list-title">IPv4 Addresses</div>
+                    <ul class="item-list">
+                            <li>163.53.76.86</li>
+                    </ul>
+                </div>
+    
+                <div class="list-section">
+                    <div class="list-title">MX Records (Mail Servers)</div>
+                    <ul class="item-list">
+                                <li>flipkart.com	mail exchanger = 1 eu-smtp-inbound-2.mimecast.com.</li>
+                        <li>flipkart.com	mail exchanger = 1 eu-smtp-inbound-1.mimecast.com.</li>
+                    </ul>
+                </div>
+        
+                <div class="list-section">
+                    <div class="list-title">NS Records</div>
+                    <ul class="item-list">
+                                <li>sdns14.ultradns.org.</li>
+                        <li>sdns14.ultradns.net.</li>
+                        <li>sdns14.ultradns.com.</li>
+                        <li>sdns14.ultradns.biz.</li>
+                    </ul>
+                </div>
+        
+                <div class="list-section">
+                    <div class="list-title">Hosting Information</div>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <div class="data-label">ISP</div>
+                            <div class="data-value">Flipkart Internet Pvt Ltd</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Organization</div>
+                            <div class="data-value">Flipkart Internet Pvt Ltd</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">AS Number</div>
+                            <div class="data-value">AS9752 Flipkart Internet Pvt Ltd</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-label">Location</div>
+                            <div class="data-value">Bengaluru, India</div>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- 3. Harvester Section -->
+        <div class="section">
+            <div class="section-header harvester">
+                <span class="section-icon">🔎</span>
+                <span class="section-title">theHarvester flipkart.com</span>
+    
+                <span class="badge badge-count">450 subdomains</span>
+                <span class="badge badge-count">3 emails</span>
+                <span class="badge badge-count">249 hosts</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="list-section">
+                    <div class="list-title">📧 Email Addresses</div>
+    <ul class="item-list">
+                        <li class="email-item">app-feedback@flipkart.com</li>
+                        <li class="email-item">complaint.officer@flipkart.com</li>
+                        <li class="email-item">cs@flipkart.com</li>
+                    </ul>
+
+                </div>
+                <div class="list-section">
+                    <div class="list-title">🌍 Subdomains</div>
+                    <ul class="item-list">
+                            <li>1.chat.flipkart.com <span style="color: #6b7280;">(163.53.77.32)</span></li>
+                        <li>1.cloud.flipkart.com</li>
+                        <li>1.fdp.api.flipkart.com <span style="color: #6b7280;">(103.243.32.9)</span></li>
+                        <li>1.finapi.flipkart.com <span style="color: #6b7280;">(103.243.32.82)</span></li>
+                        <li>1.fpay.flipkart.com <span style="color: #6b7280;">(103.243.33.36)</span></li>
+                        <li>1.payments.flipkart.com <span style="color: #6b7280;">(103.243.32.15)</span></li>
+                        <li>1.preprod.finapi.flipkart.com</li>
+                        <li>1.rome.api.flipkart.com <span style="color: #6b7280;">(103.243.33.5)</span></li>
+                        <li>1.sonic.fdp.api.flipkart.com <span style="color: #6b7280;">(34.36.209.50)</span></li>
+                        <li>1.uiscoop.flipkart.com <span style="color: #6b7280;">(103.243.32.90)</span></li>
+                        <li>1.upi-gateway-pg.flipkart.com <span style="color: #6b7280;">(103.243.33.29)</span></li>
+                        <li>1.upi-gateway-prod.flipkart.com <span style="color: #6b7280;">(103.243.33.35)</span></li>
+                        <li>1.upi-pg.flipkart.com <span style="color: #6b7280;">(103.243.33.24)</span></li>
+                        <li>1.upi-preprod.flipkart.com</li>
+                        <li>1.upi.rome.api.flipkart.com <span style="color: #6b7280;">(103.243.33.38)</span></li>
+                        <li>2.api.flipkart.com</li>
+                        <li>2.chat.flipkart.com <span style="color: #6b7280;">(103.243.32.71)</span></li>
+                        <li>2.fdp.api.flipkart.com <span style="color: #6b7280;">(163.53.76.115)</span></li>
+                        <li>2.finapi.flipkart.com <span style="color: #6b7280;">(163.53.76.100)</span></li>
+                        <li>2.fpay.flipkart.com <span style="color: #6b7280;">(163.53.77.11)</span></li>
+                        <li>2.payments.flipkart.com <span style="color: #6b7280;">(163.53.76.4)</span></li>
+                        <li>2.preprod.finapi.flipkart.com</li>
+                        <li>2.rome.api.flipkart.com <span style="color: #6b7280;">(163.53.76.64)</span></li>
+                        <li>2.sonic.fdp.api.flipkart.com <span style="color: #6b7280;">(34.36.209.50)</span></li>
+                        <li>2.uiscoop.flipkart.com <span style="color: #6b7280;">(163.53.76.86)</span></li>
+                        <li>2.upi-gateway-prod.flipkart.com <span style="color: #6b7280;">(163.53.76.42)</span></li>
+                        <li>2.upi-pg.flipkart.com <span style="color: #6b7280;">(103.243.33.24)</span></li>
+                        <li>2.upi.rome.api.flipkart.com <span style="color: #6b7280;">(163.53.77.12)</span></li>
+                        <li>3.preprod.finapi.flipkart.com</li>
+                        <li>306fc.store.flipkart.com</li>
+                        <li>4.preprod.finapi.flipkart.com</li>
+                        <li>ac.flipkart.com <span style="color: #6b7280;">(103.243.33.19)</span></li>
+                        <li>accounting.prod.gateway.flipkart.com</li>
+                        <li>accounting.uat.gateway.flipkart.com</li>
+                        <li>accounts.flipkart.com <span style="color: #6b7280;">(103.243.32.90)</span></li>
+                        <li>acxw-erm-prd.fkipl.flipkart.com</li>
+                        <li>adfs.flipkart.com <span style="color: #6b7280;">(115.114.191.195)</span></li>
+                        <li>adp.flipkart.com <span style="color: #6b7280;">(103.243.32.24)</span></li>
+                        <li>ads.cloud.flipkart.com <span style="color: #6b7280;">(163.53.76.13)</span></li>
+                        <li>ads.flipkart.com <span style="color: #6b7280;">(52.172.39.71)</span></li>
+                        <li>advertising.flipkart.com <span style="color: #6b7280;">(103.243.32.111)</span></li>
+                        <li>affiliate.flipkart.com <span style="color: #6b7280;">(103.243.32.94)</span></li>
+                        <li>airtel.store.flipkart.com <span style="color: #6b7280;">(103.243.32.90)</span></li>
+                        <li>api.flipkart.com</li>
+                        <li>api.perai.flipkart.com <span style="color: #6b7280;">(34.14.211.44)</span></li>
+                        <li>api.translation.cloud.flipkart.com <span style="color: #6b7280;">(163.53.76.33)</span></li>
+                        <li>api1.flipkart.com</li>
+                        <li>apps.flipkart.com</li>
+                        <li>auth.flipkart.com <span style="color: #6b7280;">(103.243.32.90)</span></li>
+                        <li>auth.perai.flipkart.com <span style="color: #6b7280;">(34.14.211.44)</span></li>
+                        <li style="color: #fbbf24;">... and 400 more</li>
+                    </ul>
+                </div>
+    
+                <div class="list-section">
+                    <div class="list-title">🖥️ Hosts (Subdomain → IP Mappings) <span class="badge badge-count">249 resolved</span></div>
+                    <ul class="item-list">
+                                <li><span style="color: #f59e0b;">1.chat.flipkart.com</span> → <span style="color: #22c55e;">163.53.77.32</span></li>
+                        <li><span style="color: #f59e0b;">1.fdp.api.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.9</span></li>
+                        <li><span style="color: #f59e0b;">1.finapi.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.82</span></li>
+                        <li><span style="color: #f59e0b;">1.fpay.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.36</span></li>
+                        <li><span style="color: #f59e0b;">1.payments.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.15</span></li>
+                        <li><span style="color: #f59e0b;">1.rome.api.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.5</span></li>
+                        <li><span style="color: #f59e0b;">1.sonic.fdp.api.flipkart.com</span> → <span style="color: #22c55e;">34.36.209.50</span></li>
+                        <li><span style="color: #f59e0b;">1.uiscoop.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.90</span></li>
+                        <li><span style="color: #f59e0b;">1.upi-gateway-pg.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.29</span></li>
+                        <li><span style="color: #f59e0b;">1.upi-gateway-prod.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.35</span></li>
+                        <li><span style="color: #f59e0b;">1.upi-pg.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.24</span></li>
+                        <li><span style="color: #f59e0b;">1.upi.rome.api.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.38</span></li>
+                        <li><span style="color: #f59e0b;">2.chat.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.71</span></li>
+                        <li><span style="color: #f59e0b;">2.fdp.api.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.115</span></li>
+                        <li><span style="color: #f59e0b;">2.finapi.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.100</span></li>
+                        <li><span style="color: #f59e0b;">2.fpay.flipkart.com</span> → <span style="color: #22c55e;">163.53.77.11</span></li>
+                        <li><span style="color: #f59e0b;">2.payments.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.4</span></li>
+                        <li><span style="color: #f59e0b;">2.rome.api.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.64</span></li>
+                        <li><span style="color: #f59e0b;">2.sonic.fdp.api.flipkart.com</span> → <span style="color: #22c55e;">34.36.209.50</span></li>
+                        <li><span style="color: #f59e0b;">2.uiscoop.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.86</span></li>
+                        <li><span style="color: #f59e0b;">2.upi-gateway-prod.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.42</span></li>
+                        <li><span style="color: #f59e0b;">2.upi-pg.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.24</span></li>
+                        <li><span style="color: #f59e0b;">2.upi.rome.api.flipkart.com</span> → <span style="color: #22c55e;">163.53.77.12</span></li>
+                        <li><span style="color: #f59e0b;">ac.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.19</span></li>
+                        <li><span style="color: #f59e0b;">accounts.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.90</span></li>
+                        <li><span style="color: #f59e0b;">adfs.flipkart.com</span> → <span style="color: #22c55e;">115.114.191.195</span></li>
+                        <li><span style="color: #f59e0b;">adp.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.24</span></li>
+                        <li><span style="color: #f59e0b;">ads.cloud.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.13</span></li>
+                        <li><span style="color: #f59e0b;">ads.flipkart.com</span> → <span style="color: #22c55e;">52.172.39.71</span></li>
+                        <li><span style="color: #f59e0b;">advertising.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.111</span></li>
+                        <li><span style="color: #f59e0b;">affiliate.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.94</span></li>
+                        <li><span style="color: #f59e0b;">airtel.store.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.90</span></li>
+                        <li><span style="color: #f59e0b;">api.perai.flipkart.com</span> → <span style="color: #22c55e;">34.14.211.44</span></li>
+                        <li><span style="color: #f59e0b;">api.translation.cloud.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.33</span></li>
+                        <li><span style="color: #f59e0b;">auth.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.90</span></li>
+                        <li><span style="color: #f59e0b;">auth.perai.flipkart.com</span> → <span style="color: #22c55e;">34.14.211.44</span></li>
+                        <li><span style="color: #f59e0b;">axis.store.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.86</span></li>
+                        <li><span style="color: #f59e0b;">beta-homeservice.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.168</span></li>
+                        <li><span style="color: #f59e0b;">beta-seller.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.21</span></li>
+                        <li><span style="color: #f59e0b;">bhaskar.store.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.86</span></li>
+                        <li><span style="color: #f59e0b;">brandhub.flipkart.com</span> → <span style="color: #22c55e;">163.53.77.17</span></li>
+                        <li><span style="color: #f59e0b;">brands.flipkart.com</span> → <span style="color: #22c55e;">52.172.4.94</span></li>
+                        <li><span style="color: #f59e0b;">chat.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.71</span></li>
+                        <li><span style="color: #f59e0b;">checkout.cloud.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.119</span></li>
+                        <li><span style="color: #f59e0b;">cloud.flipkart.com</span> → <span style="color: #22c55e;">34.100.132.15</span></li>
+                        <li><span style="color: #f59e0b;">console.cloud.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.95</span></li>
+                        <li><span style="color: #f59e0b;">console.nm.flipkart.com</span> → <span style="color: #22c55e;">10.65.30.232</span></li>
+                        <li><span style="color: #f59e0b;">delivery.flipkart.com</span> → <span style="color: #22c55e;">34.117.197.73</span></li>
+                        <li><span style="color: #f59e0b;">delivery.ncb.flipkart.com</span> → <span style="color: #22c55e;">34.117.197.73</span></li>
+                        <li><span style="color: #f59e0b;">delivery.ncp.flipkart.com</span> → <span style="color: #22c55e;">34.117.197.73</span></li>
+                        <li><span style="color: #f59e0b;">delivery.nct.flipkart.com</span> → <span style="color: #22c55e;">34.117.197.73</span></li>
+                        <li><span style="color: #f59e0b;">delivery.seller.flipkart.com</span> → <span style="color: #22c55e;">34.117.197.73</span></li>
+                        <li><span style="color: #f59e0b;">desktop.phantom.flipkart.com</span> → <span style="color: #22c55e;">10.24.43.152</span></li>
+                        <li><span style="color: #f59e0b;">dl.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.90</span></li>
+                        <li><span style="color: #f59e0b;">dpia.perai.flipkart.com</span> → <span style="color: #22c55e;">34.14.211.44</span></li>
+                        <li><span style="color: #f59e0b;">edigateway-prod.api.flipkart.com</span> → <span style="color: #22c55e;">163.53.77.16</span></li>
+                        <li><span style="color: #f59e0b;">edigateway-uat.api.flipkart.com</span> → <span style="color: #22c55e;">163.53.77.8</span></li>
+                        <li><span style="color: #f59e0b;">ekl-fm-during.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.18</span></li>
+                        <li><span style="color: #f59e0b;">ekl-port-app.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.81</span></li>
+                        <li><span style="color: #f59e0b;">email.flipkart.com</span> → <span style="color: #22c55e;">54.250.209.117</span></li>
+                        <li><span style="color: #f59e0b;">enrich.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.45</span></li>
+                        <li><span style="color: #f59e0b;">enterprise.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.64</span></li>
+                        <li><span style="color: #f59e0b;">firedrops.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.61</span></li>
+                        <li><span style="color: #f59e0b;">fm.cloud.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.132</span></li>
+                        <li><span style="color: #f59e0b;">ftcollections.flipkart.com</span> → <span style="color: #22c55e;">163.53.78.144</span></li>
+                        <li><span style="color: #f59e0b;">happyattach.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.62</span></li>
+                        <li><span style="color: #f59e0b;">healthplus.flipkart.com</span> → <span style="color: #22c55e;">34.149.144.19</span></li>
+                        <li><span style="color: #f59e0b;">homeservice.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.2</span></li>
+                        <li><span style="color: #f59e0b;">hubsystem.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.48</span></li>
+                        <li><span style="color: #f59e0b;">ibot.hyd.flipkart.com</span> → <span style="color: #22c55e;">163.53.77.1</span></li>
+                        <li><span style="color: #f59e0b;">icap.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.166</span></li>
+                        <li><span style="color: #f59e0b;">icapws.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.169</span></li>
+                        <li><span style="color: #f59e0b;">img2.flipkart.com</span> → <span style="color: #22c55e;">180.179.68.40</span></li>
+                        <li><span style="color: #f59e0b;">induna.ch.flipkart.com</span> → <span style="color: #22c55e;">163.53.79.55</span></li>
+                        <li><span style="color: #f59e0b;">induna.hyd.flipkart.com</span> → <span style="color: #22c55e;">163.53.77.0</span></li>
+                        <li><span style="color: #f59e0b;">indusind.store.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.90</span></li>
+                        <li><span style="color: #f59e0b;">insurance-preprod.flipkart.com</span> → <span style="color: #22c55e;">10.24.32.35</span></li>
+                        <li><span style="color: #f59e0b;">insurance.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.86</span></li>
+                        <li><span style="color: #f59e0b;">itzcash.store.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.86</span></li>
+                        <li><span style="color: #f59e0b;">jeeves.flipkart.com</span> → <span style="color: #22c55e;">103.243.33.16</span></li>
+                        <li><span style="color: #f59e0b;">l.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.29</span></li>
+                        <li><span style="color: #f59e0b;">listings.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.58</span></li>
+                        <li><span style="color: #f59e0b;">location.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.29</span></li>
+                        <li><span style="color: #f59e0b;">m.flipkart.com</span> → <span style="color: #22c55e;">103.243.32.90</span></li>
+                        <li><span style="color: #f59e0b;">maps.flipkart.com</span> → <span style="color: #22c55e;">163.53.76.32</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage1.flipkart.com</span> → <span style="color: #22c55e;">10.83.37.15</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage10.flipkart.com</span> → <span style="color: #22c55e;">10.83.37.15</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage2.flipkart.com</span> → <span style="color: #22c55e;">10.83.37.15</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage3.flipkart.com</span> → <span style="color: #22c55e;">10.83.37.15</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage4.flipkart.com</span> → <span style="color: #22c55e;">204.74.99.100</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage5.flipkart.com</span> → <span style="color: #22c55e;">10.83.37.15</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage6.flipkart.com</span> → <span style="color: #22c55e;">10.83.37.15</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage7.flipkart.com</span> → <span style="color: #22c55e;">10.83.37.15</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage8.flipkart.com</span> → <span style="color: #22c55e;">10.83.37.15</span></li>
+                        <li><span style="color: #f59e0b;">msite-stage9.flipkart.com</span> → <span style="color: #22c55e;">10.83.37.15</span></li>
+                        <li><span style="color: #f59e0b;">msite.phantom.flipkart.com</span> → <span style="color: #22c55e;">10.24.32.111</span></li>
+                        <li><span style="color: #f59e0b;">ncmail121.ncb.flipkart.com</span> → <span style="color: #22c55e;">175.158.64.121</span></li>
+                        <li><span style="color: #f59e0b;">ncmail126.ncb.flipkart.com</span> → <span style="color: #22c55e;">175.158.64.126</span></li>
+                        <li><span style="color: #f59e0b;">ncmail127.ncb.flipkart.com</span> → <span style="color: #22c55e;">175.158.64.127</span></li>
+                        <li><span style="color: #f59e0b;">ncmail128.ncb.flipkart.com</span> → <span style="color: #22c55e;">175.158.64.128</span></li>
+                        <li style="color: #fbbf24;">... and 149 more hosts</li>
+                    </ul>
+                </div>
+        
+            </div>
+        </div>
+        
+        <!-- 4. Metadata Section -->
+        <div class="section">
+            <div class="section-header metadata">
+                <span class="section-icon">📄</span>
+                <span class="section-title">Website Metadata</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="data-item" style="margin-bottom: 20px;">
+                    <div class="data-label">Page Title</div>
+                    <div class="data-value" style="font-size: 1.2em;">Online Shopping India Mobile, Cameras, Lifestyle & more Online @ Flipkart.com</div>
+                </div>
+    
+                <div class="list-section">
+                    <div class="list-title">Meta Tags</div>
+                    <div class="data-grid">
+        
+                        <div class="data-item">
+                            <div class="data-label">apple-mobile-web-app-capable</div>
+                            <div class="data-value">yes</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">charset</div>
+                            <div class="data-value">UTF-8</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">viewport</div>
+                            <div class="data-value">width=device-width,minimum-scale=1,user-scalable=no</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">al:android:url</div>
+                            <div class="data-value">https://www.flipkart.com/</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">al:ios:url</div>
+                            <div class="data-value">https://www.flipkart.com/</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">theme-color</div>
+                            <div class="data-value">#2874f0</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">keywords</div>
+                            <div class="data-value">Online Shopping, India, Books, Store, Flipkart</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">description</div>
+                            <div class="data-value">Flipkart.com - India's best website to buy wide range of products including Electronics, Books, Clot...</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:title</div>
+                            <div class="data-value">Online Shopping India Mobile, Cameras, Lifestyle & more Online @ Flipkart.com</div>
+                        </div>
+            
+                        <div class="data-item">
+                            <div class="data-label">og:url</div>
+                            <div class="data-value">http://www.flipkart.com/</div>
+                        </div>
+            
+                    </div>
+                </div>
+        
+                <div class="list-section">
+                    <div class="list-title">🔧 Detected Technologies</div>
+                    <div>
+                                <span class="tag">React</span>
+                        <span class="tag">Vue.js</span>
+
+                    </div>
+                </div>
+        
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">406</div>
+                        <div class="stat-label">Internal Links</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">External Links</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Social Links</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">58</div>
+                        <div class="stat-label">Images</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 5. Resources Section -->
+        <div class="section">
+            <div class="section-header resources">
+                <span class="section-icon">🔗</span>
+                <span class="section-title">Publicly Accessible Resources</span>
+            </div>
+            <div class="section-content">
+    
+                <div class="list-section">
+                    <div class="list-title">Social Media Links</div>
+                            <a href="https://www.twitter.com/flipkart" target="_blank" class="link-item social">https://www.twitter.com/flipkart</a>
+                    <a href="https://www.youtube.com/flipkart" target="_blank" class="link-item social">https://www.youtube.com/flipkart</a>
+                    <a href="https://www.facebook.com/flipkart" target="_blank" class="link-item social">https://www.facebook.com/flipkart</a>
+                    <a href="https://www.instagram.com/flipkart" target="_blank" class="link-item social">https://www.instagram.com/flipkart</a>
+                </div>
+
+                <div class="list-section">
+                    <div class="list-title">Internal Links (Sample)</div>
+                            <a href="https://flipkart.com/bags-wallets-belts/handbags-clutches/handbags/pr?sid=reh,ihu,m08" target="_blank" class="link-item">https://flipkart.com/bags-wallets-belts/handbags-clutches/handbags/pr?sid=reh,ihu,m08</a>
+                    <a href="https://flipkart.com/helpcentre?otracker=footer_navlinks" target="_blank" class="link-item">https://flipkart.com/helpcentre?otracker=footer_navlinks</a>
+                    <a href="https://flipkart.com/q/best-air-cooler?otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/q/best-air-cooler?otracker=undefined_footer</a>
+                    <a href="https://flipkart.com/baby-care/baby-food/pr?sid=kyh,arw&otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/baby-care/baby-food/pr?sid=kyh,arw&otracker=undefined_footer</a>
+                    <a href="https://flipkart.com/the-gift-card-store" target="_blank" class="link-item">https://flipkart.com/the-gift-card-store</a>
+                    <a href="https://flipkart.com/samsung-galaxy-z-flip5-mint-256-gb/p/itm3038611e95123?otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/samsung-galaxy-z-flip5-mint-256-gb/p/itm3038611e95123?otracker=undefined_footer</a>
+                    <a href="https://flipkart.com/laptops/hp~brand/pr?sid=6bo,b5g&otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/laptops/hp~brand/pr?sid=6bo,b5g&otracker=undefined_footer</a>
+                    <a href="https://flipkart.com/q/shacket?otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/q/shacket?otracker=undefined_footer</a>
+                    <a href="https://flipkart.com/computers/monitors/pr?sid=6bo%2C9no&fm=neo%2Fmerchandising&iid=M_ce1a6f68-d7d2-4ae1-875c-0d0877d9a11f_2_372UD5BXDFYS_MC.ECL5SFI77NSY&otracker1=hp_rich_navigation_PINNED_neo%2Fmerchandising_NA_NAV_EXPANDABLE_navigationCard_cc_3_L2_view-all&cid=ECL5SFI77NSY&p%5B%5D=facets.fulfilled_by%255B%255D%3DFlipkart%2BAssured&p%5B%5D=facets.brand%255B%255D%3Dacer&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTY1OTkiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJ0aXRsZSI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ0aXRsZSIsImluZmVyZW5jZVR5cGUiOiJUSVRMRSIsInZhbHVlcyI6WyJNb25pdG9ycyJdLCJ2YWx1ZVR5cGUiOiJNVUxUSV9WQUxVRUQifX0sImhlcm9QaWQiOnsic2luZ2xlVmFsdWVBdHRyaWJ1dGUiOnsia2V5IjoiaGVyb1BpZCIsImluZmVyZW5jZVR5cGUiOiJQSUQiLCJ2YWx1ZSI6Ik1PTkdIUVM0R1ozQVdHQlYiLCJ2YWx1ZVR5cGUiOiJTSU5HTEVfVkFMVUVEIn19fX19" target="_blank" class="link-item">https://flipkart.com/computers/monitors/pr?sid=6bo%2C9no&fm=neo%2Fmerchandising&iid=M_ce1a6f68-d7d2-4ae1-875c-0d0877d9a11f_2_372UD5BXDFYS_MC.ECL5SFI77NSY&otracker1=hp_rich_navigation_PINNED_neo%2Fmerchandising_NA_NAV_EXPANDABLE_navigationCard_cc_3_L2_view-all&cid=ECL5SFI77NSY&p%5B%5D=facets.fulfilled_by%255B%255D%3DFlipkart%2BAssured&p%5B%5D=facets.brand%255B%255D%3Dacer&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTY1OTkiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJ0aXRsZSI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ0aXRsZSIsImluZmVyZW5jZVR5cGUiOiJUSVRMRSIsInZhbHVlcyI6WyJNb25pdG9ycyJdLCJ2YWx1ZVR5cGUiOiJNVUxUSV9WQUxVRUQifX0sImhlcm9QaWQiOnsic2luZ2xlVmFsdWVBdHRyaWJ1dGUiOnsia2V5IjoiaGVyb1BpZCIsImluZmVyZW5jZVR5cGUiOiJQSUQiLCJ2YWx1ZSI6Ik1PTkdIUVM0R1ozQVdHQlYiLCJ2YWx1ZVR5cGUiOiJTSU5HTEVfVkFMVUVEIn19fX19</a>
+                    <a href="https://flipkart.com/grocery/staples/atta-flours/wheat-atta/patanjali~brand/pr?sid=73z%2Cbpe%2C9da%2C1fd&marketplace=GROCERY&otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/grocery/staples/atta-flours/wheat-atta/patanjali~brand/pr?sid=73z%2Cbpe%2C9da%2C1fd&marketplace=GROCERY&otracker=undefined_footer</a>
+                    <a href="https://flipkart.com/grocery/staples/ghee-oils/sunflower-oil/fortune~brand/pr?sid=73z,bpe,4wu,4vo&marketplace=GROCERY&otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/grocery/staples/ghee-oils/sunflower-oil/fortune~brand/pr?sid=73z,bpe,4wu,4vo&marketplace=GROCERY&otracker=undefined_footer</a>
+                    <a href="https://flipkart.com/earrings/pr?sid=mcr,96v,k9d&otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/earrings/pr?sid=mcr,96v,k9d&otracker=undefined_footer</a>
+                    <a href="https://flipkart.com/q/lavender-colour-saree?otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/q/lavender-colour-saree?otracker=undefined_footer</a>
+                    <a href="https://flipkart.com/computers/computer-peripherals/printers-inks/printers/pr?sid=6bo%2Ctia%2Cffn%2Ct64&fm=neo%2Fmerchandising&iid=M_2731d14e-2583-4664-a065-6fc7ea504a6d_2_372UD5BXDFYS_MC.ES1XN5J8PT49&otracker1=hp_rich_navigation_PINNED_neo%2Fmerchandising_NA_NAV_EXPANDABLE_navigationCard_cc_2_L2_view-all&cid=ES1XN5J8PT49&p%5B%5D=facets.fulfilled_by%255B%255D%3DFlipkart%2BAssured&p%5B%5D=facets.brand%255B%255D%3DCanon&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTIzMzYiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJ0aXRsZSI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ0aXRsZSIsImluZmVyZW5jZVR5cGUiOiJUSVRMRSIsInZhbHVlcyI6WyJQcmludGVycyJdLCJ2YWx1ZVR5cGUiOiJNVUxUSV9WQUxVRUQifX0sImhlcm9QaWQiOnsic2luZ2xlVmFsdWVBdHRyaWJ1dGUiOnsia2V5IjoiaGVyb1BpZCIsImluZmVyZW5jZVR5cGUiOiJQSUQiLCJ2YWx1ZSI6IlBSTkRRQVI5S1pFS1NLUkYiLCJ2YWx1ZVR5cGUiOiJTSU5HTEVfVkFMVUVEIn19fX19" target="_blank" class="link-item">https://flipkart.com/computers/computer-peripherals/printers-inks/printers/pr?sid=6bo%2Ctia%2Cffn%2Ct64&fm=neo%2Fmerchandising&iid=M_2731d14e-2583-4664-a065-6fc7ea504a6d_2_372UD5BXDFYS_MC.ES1XN5J8PT49&otracker1=hp_rich_navigation_PINNED_neo%2Fmerchandising_NA_NAV_EXPANDABLE_navigationCard_cc_2_L2_view-all&cid=ES1XN5J8PT49&p%5B%5D=facets.fulfilled_by%255B%255D%3DFlipkart%2BAssured&p%5B%5D=facets.brand%255B%255D%3DCanon&ctx=eyJjYXJkQ29udGV4dCI6eyJhdHRyaWJ1dGVzIjp7InZhbHVlQ2FsbG91dCI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ2YWx1ZUNhbGxvdXQiLCJpbmZlcmVuY2VUeXBlIjoiVkFMVUVfQ0FMTE9VVCIsInZhbHVlcyI6WyJGcm9tIOKCuTIzMzYiXSwidmFsdWVUeXBlIjoiTVVMVElfVkFMVUVEIn19LCJ0aXRsZSI6eyJtdWx0aVZhbHVlZEF0dHJpYnV0ZSI6eyJrZXkiOiJ0aXRsZSIsImluZmVyZW5jZVR5cGUiOiJUSVRMRSIsInZhbHVlcyI6WyJQcmludGVycyJdLCJ2YWx1ZVR5cGUiOiJNVUxUSV9WQUxVRUQifX0sImhlcm9QaWQiOnsic2luZ2xlVmFsdWVBdHRyaWJ1dGUiOnsia2V5IjoiaGVyb1BpZCIsImluZmVyZW5jZVR5cGUiOiJQSUQiLCJ2YWx1ZSI6IlBSTkRRQVI5S1pFS1NLUkYiLCJ2YWx1ZVR5cGUiOiJTSU5HTEVfVkFMVUVEIn19fX19</a>
+                    <a href="https://flipkart.com/bags-wallets-belts/wallets-clutches/wallets/pr?sid=reh%2Ccca%2Ch76&otracker=undefined_footer" target="_blank" class="link-item">https://flipkart.com/bags-wallets-belts/wallets-clutches/wallets/pr?sid=reh%2Ccca%2Ch76&otracker=undefined_footer</a>
+                    <p style="color: #9ca3af; padding: 10px;">... and 391 more</p>
+                </div>
+
+                <div class="list-section">
+                    <div class="list-title">External Links (Sample)</div>
+                            <a href="https://corporate.flipkart.net/corporate-home" target="_blank" class="link-item external">https://corporate.flipkart.net/corporate-home</a>
+                    <a href="https://www.flipkartcareers.com/?otracker=footer_navlinks" target="_blank" class="link-item external">https://www.flipkartcareers.com/?otracker=footer_navlinks</a>
+                    <a href="https://www.cleartrip.com/" target="_blank" class="link-item external">https://www.cleartrip.com/</a>
+                    <a href="https://fssai.gov.in/cms/food-safety-connect.php" target="_blank" class="link-item external">https://fssai.gov.in/cms/food-safety-connect.php</a>
+                    <a href="https://www.myntra.com/" target="_blank" class="link-item external">https://www.myntra.com/</a>
+                    <a href="https://www.shopsy.in" target="_blank" class="link-item external">https://www.shopsy.in</a>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Generated by OSINT Reconnaissance Tool</p>
+            <p style="margin-top: 10px;">⚠️ This information was gathered from publicly available sources. Use responsibly and ethically.</p>
+        </div>
+    </div>
+</body>
+</html>
